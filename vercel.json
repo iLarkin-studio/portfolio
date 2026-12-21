@@ -2,7 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
     "deploymentEnabled": {
-      "codex/portfolio-v1": false
+      "codex/portfolio-v1": false,
+      "main": false
     }
   }
 }
