@@ -3,20 +3,21 @@ export const identity = {
 };
 
 export const sections = {
+  approach: { id: "approach", label: "Approach", title: "My approach" },
   work: {
     id: "work",
     label: "Work",
     title: "Selected work",
-    lead: "Enterprise CMS projects I worked on through Include Agency.",
+    lead: "Selected projects from my frontend engineering work.",
   },
-  experience: { id: "experience", label: "Experience", title: "Experience" },
+  experience: { id: "experience", label: "Experience", title: "Career journey" },
   recommendations: { id: "recommendations", label: "Recommendations", title: "Recommendations" },
-  capabilities: { id: "capabilities", label: "Capabilities", title: "What I bring" },
+  exploring: { id: "exploring", label: "Currently exploring", title: "Currently exploring" },
   contact: {
     id: "contact",
     label: "Contact",
-    title: "Hiring for a frontend platform or leadership role?",
-    lead: "Enterprise platform project enquiries are also welcome.",
+    title: "Let’s talk about your frontend team.",
+    lead: "I’m open to hands-on Senior or Staff Frontend Engineer opportunities, frontend platform engineering and technical leadership roles.",
   },
 } as const;
 
@@ -28,11 +29,11 @@ export const availability =
 
 export const intro = {
   role: "Lead Frontend Engineer",
-  headline: "Frontend lead for enterprise headless CMS",
+  headline: "I lead frontend engineering from architecture to production.",
   summary:
-    "I led frontend architecture for Adeera’s multi-brand Next.js platform and frontend support across 15+ Kerzner sites. At Provectus, I grew a frontend team from 3 to 12 engineers.",
-  emailLabel: "Email me",
-  workLabel: "See my work",
+    "I build scalable frontend platforms, bring product, design and engineering teams together, and help developers grow.",
+  emailLabel: "Get in touch",
+  workLabel: "Explore my work",
 };
 
 export type Metric = {
@@ -108,10 +109,20 @@ export const projects = {
       label: "Delivered scope",
       title: "Layouts mirrored for Arabic",
       layouts: [
-        { language: "English", direction: "LTR" },
-        { language: "Arabic", direction: "RTL" },
+        {
+          language: "English",
+          direction: "LTR",
+          src: "/work/atheel-english.webp",
+          alt: "Atheel's English homepage with the hotel logo and text on the left and a Riyadh city photograph on the right.",
+        },
+        {
+          language: "Arabic",
+          direction: "RTL",
+          src: "/work/atheel-arabic.webp",
+          alt: "The same Atheel homepage in Arabic, with the logo and text on the right and the city photograph on the left.",
+        },
       ],
-      caption: "Illustrative layout schematic",
+      caption: "Matching sections of the live Atheel homepage, captured in English and Arabic.",
       bookingTitle: "Direct booking",
       bookingDescription: "Integrated the third-party booking engine end to end.",
     },
@@ -142,6 +153,14 @@ export const projects = {
       { value: 15, suffix: "+", label: "Sites supported" },
       { value: 92, label: "Shared Sitecore rendering components" },
     ],
+    image: {
+      src: "/work/kerzner-brand-sites.webp",
+      width: 1161,
+      height: 601,
+      alt: "One&Only The Palm's desktop website and Atlantis The Royal's mobile website shown together.",
+      caption: "Example brand websites from Include Agency’s Kerzner case study.",
+      source: "https://www.includeagency.com/experience/kerzner-sitecore",
+    },
     details: [
       "Supported Atlantis, One&Only and The Link at One&Only One Za’abeel, including its restaurants, with product and marketing teams.",
       "Led accessibility improvements toward WCAG 2.2 AA on the shared Sitecore template, covering semantic HTML, keyboard navigation, focus management and accessible forms.",
@@ -171,6 +190,13 @@ export const projects = {
       { value: 30, suffix: "+", label: "CMS components in Storybook" },
       { value: 120, suffix: "+", label: "Vitest test files with CI coverage" },
     ],
+    image: {
+      src: "/work/accelerator-storybook.webp",
+      width: 1680,
+      height: 760,
+      alt: "The accelerator's Storybook with a CMS component list, a selected gallery variant, and a preview of three sample room cards.",
+      caption: "Gallery component and its variants in the accelerator’s Storybook, using demo content.",
+    },
     workflow: {
       title: "Schema-driven type safety",
       steps: [
@@ -193,7 +219,7 @@ export const roles = [
     title: "Lead Frontend Engineer (Headless CMS)",
     company: "Include Agency · Bucharest, Romania (remote)",
     summary:
-      "Enterprise headless CMS platforms for luxury hospitality in MENA, delivered for Kerzner International and Adeera Hospitality.",
+      "Led frontend architecture and delivery for enterprise hospitality platforms, including Adeera and Kerzner.",
     details: [
       "Led frontend delivery, including architecture, estimates, review standards and hiring interviews",
       "Wrote the architecture section and frontend estimates for RFP/RFI responses",
@@ -207,7 +233,7 @@ export const roles = [
     company: "Provectus · Odesa, Ukraine",
     highlight: "Grew the frontend team from 3 to 12 engineers across three feature teams.",
     summary:
-      "Promoted from Senior JavaScript Developer to Technical Team Lead in April 2018. Led frontend for six years on a US-based B2B financial SaaS platform.",
+      "Promoted from Senior JavaScript Developer in April 2018. Led six years of frontend work on a B2B financial SaaS platform, growing the team from 3 to 12 engineers and modernizing the platform incrementally.",
     details: [
       "Moved the legacy frontend to Vue 2 and then Vue 3, one module at a time",
       "Generated API types from OpenAPI so breaking contract changes failed the build",
@@ -251,6 +277,8 @@ export const featuredRecommendation = {
   sourceUrl: recommendationSource,
 };
 
+export const recommendations = [featuredRecommendation, projects.kerzner.quote];
+
 export const capabilities = [
   {
     title: "Frontend",
@@ -286,4 +314,10 @@ export const capabilities = [
     proof: "A Codex workflow I built reduced typical bid preparation time from about two weeks to about four days, depending on bid size.",
     stack: ["Claude Code", "Codex", "Agent rules for teams"],
   },
+];
+
+export const approach = [
+  { title: "Architecture", description: "I build maintainable frontend platforms and component systems that support complex products, multiple brands and languages." },
+  { title: "Cross-functional delivery", description: "I work with product, design and engineering teams to turn requirements into practical technical decisions and deliver through production." },
+  { title: "Engineering leadership", description: "I help developers grow through mentoring, shared engineering standards and hands-on collaboration." },
 ];

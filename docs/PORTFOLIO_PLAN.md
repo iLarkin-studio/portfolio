@@ -183,6 +183,75 @@ Three local mobile production runs (4× CPU throttling, simulated 1.6 Mbps downl
 
 **GSAP refactor, December 22, 2026.** GSAP 3.15.1 replaces the Web Animations API and custom counter animation loop. The library loads after the initial render and is skipped for reduced motion. A scoped GSAP context owns each visible group of tweens and is reverted on completion, offscreen interruption, hidden-tab handling, reduced-motion changes and unmount. Viewport visibility continues to use the one-shot observer, and smooth anchor navigation uses CSS. The production build and typecheck passed. Browser captures confirmed the existing directional connector sequence and the final values of all six counters in normal and reduced-motion modes. Lifecycle inspection confirmed zero observed targets, inline animation transforms, motion listeners and scheduled frames after GSAP became idle. The 4× CPU-throttled mobile stress run recorded a 17 ms 95th-percentile frame interval, no animation-time layout shifts or long tasks, and one 50 ms frame among 689 samples. DOM and listener counts stayed constant over eight repeated scroll cycles. A separate throttled load sample measured a 27.7 kB deferred GSAP script transfer (135.0 kB of initial scripts), with the GSAP chunk requested after LCP. Reduced-motion mode requested only the initial scripts.
 
+## Design audit improvement rounds
+
+Planned December 22, 2026 after the design-taste-frontend v2.6 audit. The purpose is to improve the hiring team's ability to assess platform delivery and leadership, using the existing one-page portfolio and its approved editorial direction.
+
+### Baseline and review criteria
+
+The audit recorded the following raw findings in the default light theme. The full consistency run also included a 320 px narrow-screen pass.
+
+| Viewport | Consistency FAIL / WARN | Layout FAIL / WARN |
+| --- | ---: | ---: |
+| 1440 × 900 | 53 / 20 | 19 / 1 |
+| 820 × 1180 | 25 / 12 | 12 / 1 |
+| 390 × 844 | 23 / 17 | 1 / 1 |
+
+All three viewports had no horizontal page overflow. Work anchor navigation and the main keyboard action passed. The four reported desktop focus visibility failures could not be reproduced manually. The checker also flags the design's intentional section rules, compact hero, heading weights and lack of mandatory motion. Review these in context before making changes.
+
+Use a portfolio-specific review score alongside the unmodified script results. Score each criterion as 0 (missing or materially impaired), 1 (adequate with a concrete improvement needed), or 2 (meets the acceptance condition). The target is at least 9/10 with no outstanding high-impact verified findings; record the reason for each score.
+
+| Criterion | Baseline | Acceptance condition for 2 points |
+| --- | ---: | --- |
+| Evidence | 1 | Each project offers credible, attributable evidence of delivery and personal contribution. Visuals clarify real work where appropriate. |
+| Scannability | 1 | Within a short first scan, visitors can identify the role, all three cases and their relevant outcomes, then navigate to detail. |
+| Responsive composition | 1 | Sections use available width effectively at 1440, 820 and 390 px, with no overflow or content obscured by navigation. |
+| Visual hierarchy | 1 | Headings, project evidence, typography and spacing communicate priority consistently in both themes. |
+| Interaction | 1 | Navigation, evidence and contact paths are clear, keyboard accessible and comfortably usable on touch screens. |
+
+Initial review score: **5/10** on these five acceptance criteria. All five are already adequate; each has a verified improvement opportunity from the audit. This is a progress rubric, separate from the skill's raw findings.
+
+### Implementation sequence
+
+Complete one round at a time. Review its before/after screenshots, relevant automated findings and manual checks with Igor before accepting the round and starting the next. If an issue remains, revise that round and repeat its review. Keep the approved content claims and publication checks in force, and keep the release on hold until a separate release instruction.
+
+| Round | Change | Acceptance check |
+| --- | --- | --- |
+| 1 — Project evidence | Select authentic, approved project screenshots or artifacts. Start with Atheel's English and Arabic delivery. Evaluate accelerator UI or Storybook evidence and Kerzner evidence individually. Integrate visuals with the existing technical proof. | Images make a specific delivery decision or outcome easier to understand, remain legible across widths and have accurate attribution and alternatives. Evidence remains useful when imagery is unavailable. |
+| 2 — Selected work scannability | Add a compact on-page overview of the three cases with role, outcome and links to their detail. Move personal contributions closer to each case's opening and remove redundant introductory wording. | All three cases can be discovered early, mobile reading effort decreases, and links reach their intended headings. |
+| 3 — Responsive layout | Recompose the experience date rail and Arabic delivery panel at tablet widths. Review column alignment and gaps from 768–960 px. | The date and content columns use width proportionally, the language comparison fits its panel, and desktop/mobile layouts remain coherent. |
+| 4 — Touch and keyboard | Increase standalone mobile evidence and contact hit areas toward 44 px. Verify focus visibility and anchor behavior with real keyboard interaction. | Targets are comfortably operable with spacing, focus is visible, and the sticky header keeps target headings visible. |
+| 5 — Hierarchy and reading | Rebalance project titles against section headings, the featured quote, metric labels and muted text. Tune line lengths and spacing within the existing typography and palette. | Scan order is apparent, key labels are comfortably readable, and the contrast improvements work in both themes. |
+| 6 — Closing contact | Improve use of the desktop contact band and establish a clear email action with a secondary LinkedIn route. | The contact section has a deliberate composition and both actions are easy to find and operate. |
+| 7 — Final review | Reassess the full page, opening, mobile reading path and remaining rule findings. Review evidence, the source of each claim, and the performance impact of any new media. | The score reaches 9/10 or above, high-impact verified findings are resolved, and remaining script flags have an explicit design rationale or follow-up. |
+
+### Asset selection for Round 1
+
+- **Atheel KAFD:** prefer an authentic English/Arabic comparison of the same delivered surface, or a booking-flow screenshot if it demonstrates the integration. Existing architecture and illustrative layout evidence remains available.
+- **Optimizely accelerator:** prefer a demo or Storybook screenshot that shows the component system, brand/theme configuration or editorial result. A generic marketing image adds little evidence.
+- **Kerzner:** use an approved screenshot only when it can be connected to the support scope or a specific contribution. The verified site and rendering counts and testimonial already provide evidence.
+
+Use existing public project URLs or material provided by Igor for candidate selection. Confirm publication clearance separately. Reject candidates with unclear relevance, unsupported implications, unreadable crop, sensitive information or poor image quality. An editorial crop of one useful exhibit is sufficient where it serves the case. Avoid imagery that expands the page without increasing evidence.
+
+### Review protocol
+
+For each round, establish its targeted findings and use the smallest coherent change. Capture the affected area at 1440 × 900, 820 × 1180 and 390 × 844 in both themes. Run the layout checker and the consistency quick pass on those sizes, compare findings to the baseline and verify the affected interactions. Report the screenshots, changed findings, unresolved issues and score. Run the full consistency pass, a 320 px check, typecheck, production build and keyboard/contrast checks at final review; run relevant build and interaction checks earlier when the change warrants them.
+
+### Round 1 — candidate for review
+
+December 22, 2026. All improvement rounds are evaluated on `codex/portfolio-improvements`, created from `main` at `60f5e91`. The original local production preview was retained at port 3210; the improvement branch preview is served locally on port 3211.
+
+- Captured corresponding English and Arabic homepage sections from the [Atheel site](https://www.atheelkafd.com/) and its [Arabic version](https://www.atheelkafd.com/ar/). The real screenshots replace the illustrative language schematic and demonstrate mirrored navigation, reading order and media placement. The architecture diagram and booking evidence remain part of the case.
+- Selected the brand-site composite from [Include Agency's Kerzner case study](https://www.includeagency.com/experience/kerzner-sitecore). Its linked caption attributes the image to the agency's case study. The agency's separate conversion, Content Hub and personalization outcomes were excluded because they are not established as Igor's contributions.
+- Captured the gallery component and variant list from the supplied accelerator repository's local Storybook. The image is labeled as demo content. The Storybook view provides more concrete component-system evidence than the generic hotel-demo opening.
+- Optimized the four source exhibits as WebP files (610 kB total), with responsive image sizing, intrinsic dimensions, lazy loading, descriptive text alternatives and captions. At 390 px and device pixel ratio 1 the browser selects 384 px versions of all four images, which total approximately 40.5 kB of local WebP responses. Publication clearance remains part of the launch checklist.
+
+**Local review evidence:** typecheck passed. All four images decoded at 1440, 820 and 390 px in both themes; all six metric animations settled on their verified values. No horizontal page overflow occurred. Layout findings were 21 FAIL / 1 WARN at 1440 px, 12 FAIL / 1 WARN at 820 px and 1 FAIL / 1 WARN at 390 px. The two added desktop flags concern the existing unequal paired-project grid lines; the other widths' counts were unchanged. The stronger evidence increases Selected work's length, so the project index and reduced scanning effort remain the priority for Round 2.
+
+The broad consistency quick run reached all three requested widths but timed out in its extra 320 px pass. A focused repeat on the final responsive-image implementation completed with 48 FAIL / 52 WARN across the three widths. The repeat skipped the additional rhythm, rules, motion, finish, study, screens and slips blocks, so its counts are not directly comparable to the baseline. The mobile photo-weight warning cleared, no image failed to load, and the reported repeated image and visual-caption findings reflect intentional mirrored screenshots and necessary exhibit attribution. The new Kerzner source link joins the existing mobile touch-target findings for Round 4. The four reported desktop focus visibility failures were tested manually: each Tab stop arrived in view with a solid focus outline, and Enter on See my work focused the work section below the sticky header.
+
+Proposed score after this round: **6/10** (evidence 2/2; other criteria 1/2). Await Igor's review before accepting the round.
+
 ## Launch checks
 
 - [ ] **Copy and evidence** Verify dates, role and availability, project and employer names, personal contributions, and claims against the source material. Check figures such as component count, team growth, accessibility scope and bid preparation time before publishing.

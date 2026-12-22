@@ -2,18 +2,20 @@ import type { ReactNode } from "react";
 import {
   availability,
   background,
-  capabilities,
+  approach,
   email,
-  featuredRecommendation,
-  identity,
+  recommendations,
   intro,
   linkedIn,
   roles,
   sections,
 } from "./profile";
-import { Chips, Details, Testimonial } from "./profile-components";
+import { Testimonial } from "./profile-components";
 import SelectedWork from "./selected-work";
 import SiteHeader from "./site-header";
+import HeroExperience from "./hero-experience";
+import StructuredData from "./structured-data";
+import RoleMatch from "./role-match";
 
 const mailto = `mailto:${email}`;
 
@@ -45,26 +47,36 @@ export default function Portfolio() {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
+      <StructuredData path="/" />
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
         <section id="top" className="hero" aria-labelledby="intro-title" tabIndex={-1}>
-          <div className="container">
-            <div className="hero-content">
-              <div className="hero-title">
-                <p className="eyebrow">{intro.role}</p>
-                <h1 id="intro-title">{intro.headline}</h1>
-              </div>
-              <div className="hero-context">
-                <p className="hero-lead">{intro.summary}</p>
-                <div className="hero-actions">
-                  <a className="button button-primary" href={`#${sections.work.id}`}>{intro.workLabel}</a>
-                  <a className="button button-outline" href={mailto}>{intro.emailLabel}</a>
-                </div>
-                <p className="availability">{availability}</p>
-              </div>
+          <HeroExperience>
+            <div className="hero-title">
+              <p className="intro-line"><strong>Hi, I’m Igor.</strong> {intro.role} based in Bucharest.</p>
+              <h1 id="intro-title">{intro.headline}</h1>
             </div>
-          </div>
+            <div className="hero-context">
+              <p className="hero-lead">{intro.summary}</p>
+              <div className="hero-actions">
+                <a className="button button-primary" href={`#${sections.work.id}`}>{intro.workLabel}</a>
+                <a className="button button-text" href="#contact">{intro.emailLabel}</a>
+              </div>
+              <p className="availability">{availability}</p>
+            </div>
+          </HeroExperience>
         </section>
+
+        <Section id={sections.approach.id} title={sections.approach.title}>
+          <div className="approach-grid">
+            {approach.map(({ title, description }) => (
+              <div className="approach-item" key={title}>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+            ))}
+          </div>
+        </Section>
 
         <Section
           id={sections.work.id}
@@ -72,11 +84,12 @@ export default function Portfolio() {
           lead={sections.work.lead}
         >
           <SelectedWork />
+          <RoleMatch />
         </Section>
 
         <Section id={sections.experience.id} title={sections.experience.title}>
           <ol className="roles" role="list">
-            {roles.map(({ id, title, period, company, summary, highlight, details }) => (
+            {roles.map(({ id, title, period, company, summary }) => (
               <li className="role" id={id} key={period} tabIndex={id ? -1 : undefined}>
                 <p className="role-period">{period}</p>
                 <div className="role-description">
@@ -84,9 +97,7 @@ export default function Portfolio() {
                     <h3>{title}</h3>
                     <p className="role-company">{company}</p>
                   </div>
-                  {highlight && <p className="role-highlight">{highlight}</p>}
                   <p>{summary}</p>
-                  {details && <Details items={details} />}
                 </div>
               </li>
             ))}
@@ -104,19 +115,33 @@ export default function Portfolio() {
         </Section>
 
         <Section id={sections.recommendations.id} title={sections.recommendations.title}>
-          <Testimonial {...featuredRecommendation} className="featured-quote" />
+          <div className="recommendation-grid">
+            {recommendations.map((recommendation) => (
+              <Testimonial key={recommendation.name} {...recommendation} className="recommendation-quote" />
+            ))}
+          </div>
         </Section>
 
-        <Section id={sections.capabilities.id} title={sections.capabilities.title}>
-          <div className="capability-grid">
-            {capabilities.map(({ title, proof, stack, evidence }) => (
-              <div className="capability" key={title}>
-                <h3>{title}</h3>
-                <p>{proof}</p>
-                <Chips items={stack} />
-                {evidence && <a className="accent-link capability-evidence" href={evidence.href}>{evidence.label}</a>}
+        <Section id={sections.exploring.id} title={sections.exploring.title}>
+          <div className="exploration-grid">
+            <div className="approach-item">
+              <h3>AI-assisted engineering</h3>
+              <p>I use coding agents in small, verifiable tasks and review the results against architectural, design and delivery decisions. I’m exploring how to make those workflows easier to inspect and repeat.</p>
+            </div>
+            <article className="radar-showcase">
+              <div className="approach-item">
+                <h3>Job Radar</h3>
+                <p>A private, independently developed dashboard for discovering, deduplicating and tracking job opportunities. Deterministic analysis is implemented; AI-powered analysis is a future exploration.</p>
               </div>
-            ))}
+              <figure className="radar-example">
+                <figcaption>Example opportunities · synthetic data</figcaption>
+                <ul role="list">
+                  <li><span>Frontend Platform Engineer</span><small>Discovered</small></li>
+                  <li><span>Senior React Engineer</span><small>Reviewed</small></li>
+                </ul>
+                <p>Illustrative records from the discovery and review workflow.</p>
+              </figure>
+            </article>
           </div>
         </Section>
 
@@ -124,8 +149,8 @@ export default function Portfolio() {
           <div className="container contact-body">
             <div className="section-heading">
               <h2 id="contact-title">{sections.contact.title}</h2>
-              <p>{availability}</p>
               <p>{sections.contact.lead}</p>
+              <p>{availability}</p>
             </div>
             <div className="contact-links">
               <a className="contact-email" href={mailto}>{email}</a>
@@ -134,11 +159,6 @@ export default function Portfolio() {
           </div>
         </section>
       </main>
-      <footer className="site-footer">
-        <div className="container footer-bar">
-          <p>© 2026 {identity.name}, Bucharest · ILarkin S.R.L.</p>
-        </div>
-      </footer>
     </>
   );
 }

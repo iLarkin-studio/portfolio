@@ -3,15 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { identity, sections } from "./profile";
 
-const { contact, ...contentSections } = sections;
-const navigation = Object.values(contentSections);
+const { approach, work, recommendations, contact } = sections;
+const navigation = [approach, work, recommendations, contact];
 
 function toggleTheme() {
   const root = document.documentElement;
-  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
-  const theme = (root.dataset.theme ?? systemTheme) === "dark" ? "light" : "dark";
+  const theme = (root.dataset.theme ?? "light") === "dark" ? "light" : "dark";
   root.dataset.theme = theme;
 
   try {
@@ -21,7 +18,7 @@ function toggleTheme() {
   }
 }
 
-export default function SiteHeader() {
+export default function SiteHeader({ casePage = false }: { casePage?: boolean }) {
   const header = useRef<HTMLElement>(null);
   const mobileLinks = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState("top");
@@ -31,7 +28,7 @@ export default function SiteHeader() {
     const headerElement = header.current;
     if (!headerElement) return;
 
-    const targets = Object.values(sections)
+    const targets = navigation
       .map(({ id }) => document.getElementById(id))
       .filter((target) => target !== null);
 
@@ -81,7 +78,7 @@ export default function SiteHeader() {
 
   // Each layout exposes one link row in the same order as its visible controls.
   const sectionLinks = navigation.map(({ id, label }) => (
-    <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}>
+    <a key={id} href={`${casePage ? "/" : ""}#${id}`} aria-current={!casePage && active === id ? "location" : undefined}>
       {label}
     </a>
   ));
@@ -89,18 +86,11 @@ export default function SiteHeader() {
   return (
     <header className="site-header" data-scrolled={scrolled} ref={header}>
       <nav className="container header-bar" aria-label="Portfolio sections">
-        <a className="wordmark" href="#top" aria-label={`${identity.name}, introduction`}>
+        <a className="wordmark" href={casePage ? "/#top" : "#top"} aria-label={`${identity.name}, introduction`}>
           {identity.name}
         </a>
         <div className="section-links section-links-desktop">{sectionLinks}</div>
         <div className="header-actions">
-          <a
-            className="button button-outline"
-            href={`#${contact.id}`}
-            aria-current={active === contact.id ? "location" : undefined}
-          >
-            {contact.label}
-          </a>
           <button className="theme-toggle" type="button" onClick={toggleTheme}>
             <span className="dark-action">
               <span className="sr-only">Switch to dark theme</span>
