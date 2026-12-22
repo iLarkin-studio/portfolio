@@ -1,0 +1,44 @@
+.role-match-entry { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-block-start: 1px solid var(--line); padding-block-start: 24px; }
+.role-match-entry h3 { font-size: 20px; font-weight: 600; }
+.role-match-entry p { color: var(--muted); }
+.role-match-entry .button { flex-shrink: 0; }
+.role-match-dialog { position: fixed; inset: 0; margin: auto; width: min(660px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow: auto; overscroll-behavior: contain; background: var(--paper); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 12px; padding: clamp(16px, 4vw, 36px); }
+.role-match-dialog::backdrop { background: rgb(0 0 0 / 55%); }
+.match-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+.match-heading h2 { font-size: clamp(24px, 4vw, 32px); line-height: 1.15; }
+.match-heading p { color: var(--muted); margin-top: 8px; }
+.match-close { flex: 0 0 44px; height: 44px; background: none; border: 1px solid var(--line-strong); color: var(--ink); font-size: 28px; line-height: 1; cursor: pointer; border-radius: 6px; }
+.role-match-dialog form { display: grid; gap: 12px; }
+.role-match-dialog label { font-weight: 600; }
+.role-match-dialog textarea { width: 100%; min-width: 0; resize: vertical; font: inherit; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 6px; padding: 12px; }
+.match-input-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 13px; color: var(--muted); }
+.match-file { display: grid; justify-items: start; gap: 4px; }
+.match-file input { max-width: 100%; width: 100%; font: inherit; color: var(--ink); }
+.match-file input::file-selector-button { font: inherit; padding: 8px 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 6px; margin-right: 8px; }
+.match-small { font-size: 14px; color: var(--muted); }
+.match-small a, .match-evidence a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.match-error { font-weight: 600; border-left: 3px solid var(--accent); padding-left: 10px; }
+.match-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.match-actions button:disabled { opacity: .6; cursor: wait; }
+.match-results { display: grid; gap: 16px; border-top: 1px solid var(--line); margin-top: 24px; padding-top: 24px; overflow-wrap: anywhere; }
+.match-score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; animation: match-in 300ms ease-out both; }
+.match-score strong { font-size: 40px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.match-score span { color: var(--muted); }
+.match-results progress { width: 100%; height: 10px; accent-color: var(--ink); }
+.match-evidence, .match-criteria { display: grid; gap: 12px; }
+.match-evidence article, .match-criteria li { padding: 12px; background: var(--surface); border-radius: 6px; }
+.match-evidence h5 { font: inherit; font-weight: 600; margin: 0; }
+.match-evidence p { margin-block: 4px 8px; }
+.match-criteria { list-style: none; padding: 12px 0 0; margin: 0; }
+.match-criteria small { color: var(--muted); }
+.match-results summary { font-weight: 600; cursor: pointer; }
+@keyframes match-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .match-score { animation: none; } }
+@media (max-width: 600px) { .role-match-entry { align-items: flex-start; flex-direction: column; } .role-match-entry .button { white-space: normal; text-align: center; } }
+.role-match-dialog form[hidden] { display: none; }
+.role-match-dialog:has(.match-results) .match-heading { position: sticky; top: -36px; z-index: 1; background: var(--paper); padding-block: 10px; margin-bottom: 12px; }
+.match-results { margin-top: 0; scroll-margin-top: 100px; }
+.match-evidence details article { margin-top: 8px; }
+.match-discussion { display: grid; gap: 6px; }
+.match-results h4 { margin: 0; font-size: 17px; }
+@media (max-width: 600px) { .role-match-dialog:has(.match-results) .match-heading { top: -16px; } }

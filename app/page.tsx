@@ -15,6 +15,7 @@ import SelectedWork from "./selected-work";
 import SiteHeader from "./site-header";
 import HeroExperience from "./hero-experience";
 import StructuredData from "./structured-data";
+import RoleMatch from "./role-match";
 
 const mailto = `mailto:${email}`;
 
@@ -83,6 +84,7 @@ export default function Portfolio() {
           lead={sections.work.lead}
         >
           <SelectedWork />
+          <RoleMatch />
         </Section>
 
         <Section id={sections.experience.id} title={sections.experience.title}>
