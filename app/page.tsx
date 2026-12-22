@@ -77,7 +77,11 @@ function Testimonial({
       <figcaption className="attribution">
         <strong>{name}</strong>
         <span>{attribution}</span>
-        {sourceUrl && <a className="accent-link" href={sourceUrl}>Read the recommendation on LinkedIn</a>}
+        {sourceUrl && (
+          <a className="accent-link" href={sourceUrl} aria-label={`View Igor’s LinkedIn profile — source for ${name}’s recommendation`}>
+            View Igor’s LinkedIn profile
+          </a>
+        )}
       </figcaption>
     </figure>
   );
@@ -98,8 +102,8 @@ export default function Portfolio() {
                 <p className="hero-lead">{intro.summary}</p>
               </div>
               <div className="hero-actions">
-                <a className="button button-primary" href={mailto}>{intro.emailLabel}</a>
-                <a className="button button-outline" href={`#${sections.work.id}`}>{intro.workLabel}</a>
+                <a className="button button-primary" href={`#${sections.work.id}`}>{intro.workLabel}</a>
+                <a className="button button-outline" href={mailto}>{intro.emailLabel}</a>
               </div>
               <p className="availability">{availability}</p>
             </div>
@@ -112,18 +116,18 @@ export default function Portfolio() {
           lead={sections.work.lead}
         >
           <div className="project-list">
-            {projects.map(({ title, context, role, website, summary, details, stack, quote }) => (
-              <article className="project" key={title}>
+            {projects.map(({ id, title, context, role, website, summary, details, stack, quote }) => (
+              <article className="project" id={id} key={id} aria-labelledby={`${id}-title`} tabIndex={-1}>
                 <div className="project-lead">
-                  <h3>{title}</h3>
+                  <h3 id={`${id}-title`}>{title}</h3>
                   <p className="project-context">{context}</p>
                   <p className="project-role">{role}</p>
-                  {website && <a className="accent-link" href={website.href}>{website.label}</a>}
                 </div>
                 <div className="project-details">
-                  <p>{summary}</p>
+                  <p className="project-summary">{summary}</p>
                   <Details items={details} />
                   <Chips items={stack} />
+                  {website && <a className="accent-link project-website" href={website.href}>{website.label}</a>}
                 </div>
                 {quote && <Testimonial {...quote} className="project-quote" />}
               </article>
@@ -133,14 +137,15 @@ export default function Portfolio() {
 
         <Section id={sections.experience.id} title={sections.experience.title}>
           <ol className="roles" role="list">
-            {roles.map(({ title, period, company, summary, details }) => (
-              <li className="role" key={period}>
+            {roles.map(({ id, title, period, company, summary, highlight, details }) => (
+              <li className="role" id={id} key={period} tabIndex={id ? -1 : undefined}>
                 <p className="role-period">{period}</p>
                 <div className="role-description">
                   <div>
                     <h3>{title}</h3>
                     <p className="role-company">{company}</p>
                   </div>
+                  {highlight && <p className="role-highlight">{highlight}</p>}
                   <p>{summary}</p>
                   {details && <Details items={details} />}
                 </div>
@@ -165,11 +170,12 @@ export default function Portfolio() {
 
         <Section id={sections.capabilities.id} title={sections.capabilities.title}>
           <div className="capability-grid">
-            {capabilities.map(({ title, proof, stack }) => (
+            {capabilities.map(({ title, proof, stack, evidence }) => (
               <div className="capability" key={title}>
                 <h3>{title}</h3>
                 <p>{proof}</p>
                 <Chips items={stack} />
+                {evidence && <a className="accent-link capability-evidence" href={evidence.href}>{evidence.label}</a>}
               </div>
             ))}
           </div>
@@ -180,6 +186,7 @@ export default function Portfolio() {
             <div className="section-heading">
               <h2 id="contact-title">{sections.contact.title}</h2>
               <p>{availability}</p>
+              <p>{sections.contact.lead}</p>
             </div>
             <div className="contact-links">
               <a className="contact-email" href={mailto}>{email}</a>

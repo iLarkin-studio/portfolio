@@ -1,6 +1,6 @@
 # Igor Zhavoronkin portfolio plan
 
-Last updated December 21, 2026. **Current milestone** is content review for the first public release.
+Last updated December 22, 2026. **Current milestone** is review of the refined V1 release candidate.
 
 ## Approved design
 
@@ -102,6 +102,69 @@ December 21, 2026. Vercel reported the deployment ready. The light-theme preview
 
 The updated source passed `npm run build` and `npm run typecheck` locally. In the new hosted preview, Chrome confirmed the Figma quote sizes and 24 px continuation gap at 320, 390 and 760 px, plus the desktop styles at 761 and 1440 px. Tab order matched the visible header at all five widths, with reverse Tabbing also checked on mobile. At 390 and 1440 px, keyboard activation switched both themes and each selection survived reload. The Work and Contact anchors reached visible headings. The Privacy notice stays pending URL confirmation. The wider launch checks below remain open.
 
+## Proposed V1 refinement implementation plan
+
+December 22, 2026. **Approved and implemented for PR review.** The baseline Impeccable technical audit scored the landing page 15/20 (one P1 and four P2 findings). The independent design critique scored it 21/28 (two P1 and twelve P2 findings). The implementation plan combines overlapping findings. Audit references A1–A5 follow the order of findings in the technical report, and critique references F1–F14 follow the design report.
+
+The objective is to help a hiring team identify Igor's frontend platform ownership, delivery experience and leadership quickly, then reach the appropriate contact path. The starting design is Profile v2, including the approved headline, typography, palette, one-page content scope, full-name header, theme toggle and footer. All proposed copy should be checked against the career facts register before adoption. Retain the qualifications on accessibility, estimated outcomes and accelerator setup time, as well as the existing client and agency credits.
+
+### Step 1 — Navigation, accessibility and responsive fixes
+
+| Work item | Implementation | Acceptance criteria | Findings |
+| --- | --- | --- | --- |
+| Keyboard focus and anchors | Adjust the shared sticky-header scroll offset in `app/globals.css` for both header layouts. Coordinate root scroll padding and existing section scroll margins. | After placing the Kerzner recommendation link behind the header and tabbing to it, its focus ring and link are visible. Tab, Shift+Tab, the skip link and section anchors work after scrolling and at both layouts. | A1 (P1) |
+| Intermediate-width layouts | Give project rows and the capabilities grid independent content-driven breakpoints. | At 760/761 px, as well as intermediate tablet widths, case descriptions remain readable, chips wrap naturally and the page has no horizontal overflow. | A2 |
+| Header usability | Use Recommendations for the heading and navigation label, keep section IDs stable, add an underline to the active link and enlarge the mobile tap areas within a compact header. | The current section is identifiable in both themes. Aim for 44 px tap areas where practical. The longer label and keyboard focus remain accessible in the horizontal navigation at 320 and 390 px. | F5, F6, F7 |
+| Link accuracy and contact affordance | Label each recommendation link according to its verified destination. Give the email address a persistent link cue. Use descriptive project link labels and place them after the contribution during Step 2. | Link text conveys the destination without depending on nearby content. Visible and keyboard focus cues work in both themes. The email action keeps its verified recipient. | A5, F4, F10 |
+
+### Step 2 — Hiring-focused content and hierarchy
+
+| Work item | Implementation | Acceptance criteria | Findings |
+| --- | --- | --- | --- |
+| Hero | Retain the approved H1 and role label. Shorten `intro.summary` around platform ownership and team leadership. Make See my work the primary action and Email me secondary. Balance the H1 wrapping. | The hero communicates role, contribution and next action quickly on desktop and mobile. The hero is shorter at 390 × 844 than the 2026-12-22 critique baseline (first case title at y=921), with readable CTAs and availability. | F1 (P1), F12 |
+| Selected work | Give each of the three existing project rows an opening statement about role and delivery outcome. Follow it with the most relevant implementation decisions and technology information. Put descriptive live-site or demo links after the evidence. Reuse the current project data and shared row markup. | Each opening stands alone as a factual account of Igor's role and the delivered or supported scope. Client credits, qualifiers and technical evidence are retained. The whole row remains readable in one column on mobile. | F2 (P1), F8, F13, F14 |
+| Experience | Elevate the verified Provectus team-growth claim within its timeline entry. Tighten any repetition with the intro while retaining dates and role scope. | Team growth and leadership scope can be found while scanning the timeline. | F3 |
+| Capabilities | Retain the existing capability groups where they support the hiring purpose. Shorten repeated copy, retain relevant stack terms and link to the relevant on-page work or experience where helpful. | Each group adds information or helps a visitor find evidence. There is less repeated reading and the list remains scannable. | F11 |
+| Closing invitation | Reframe the heading around frontend platform and leadership opportunities, including B2B and permanent engagements and enterprise clients. Keep the existing availability and contact routes. | A recruiter can understand that role enquiries are welcome and reach email or LinkedIn directly. | F9 |
+
+#### Approved content direction
+
+- **Hero lead** — “I led frontend architecture for Adeera’s multi-brand Next.js platform and frontend support across 15+ Kerzner sites. At Provectus, I grew a frontend team from 3 to 12 engineers.”
+- **Atheel opening** — “Led frontend delivery through the launch of Atheel KAFD in English and Arabic, including direct booking.” Follow with the shared codebase, independent brand pipelines, content model and component counts.
+- **Kerzner opening** — “Led frontend support for 15+ Kerzner sites across Sitecore JSS and Contentstack.” Follow with the shared template and improvements toward WCAG 2.2 AA, booking, theming and structured data.
+- **Optimizely accelerator opening** — “Led frontend development of a multi-brand, multilingual Optimizely SaaS starter.” Follow with the design goal for branded site setup and the component, testing and schema evidence.
+- **Provectus emphasis** — “Grew the frontend team from 3 to 12 engineers across three feature teams.”
+- **Contact heading** — “Hiring for a frontend platform or leadership role?” Retain availability and welcome enterprise project enquiries in the supporting line.
+
+### Step 3 — Visual refinement and final validation
+
+| Work item | Implementation | Acceptance criteria | Findings |
+| --- | --- | --- | --- |
+| Section rhythm | Compare the refined layouts with the desktop and mobile Figma frames. Use the existing compact 72/48 px section padding as the proposed starting point and tune specific section gaps for breathing room. The Figma frames use 96/64 px padding and 56/40 px group gaps. | The reader reaches project evidence sooner where practical, section boundaries are clear, and gaps feel coherent at both reference sizes. Review the intentional spacing decision against Figma before approval. | A3 |
+| Capabilities surface | Apply the desktop surface band and its borders at larger widths, with the mobile band following the page background as shown in the approved mobile frame. | Desktop and mobile section surfaces render coherently in both themes. | A4 |
+| Text clean-up | Test the new copy and case grids at the supported widths. Balance headline wrapping, resolve distracting single-word lines and limit long desktop summary measures where needed. | The 390 px H1 keeps CMS with a preceding word if typographically practical. Text wraps without clipping at narrow widths. Kerzner and accelerator prose is comfortable to scan on desktop. Quotes and attribution remain legible. | F12, F13, F14 |
+
+Run the local production build and typecheck after the changes. Review 320, 390, 760, 761, 820, 1024 and 1440 px, both themes, keyboard-only navigation, a screen-reader spot check, mobile touch navigation and theme persistence. Re-run the Impeccable audit and critique against the new build and record the disposition of every original finding. Compare against the approved Figma frames and record any accepted design changes. The release candidate should have the reproduced focus obstruction resolved, all accepted scope completed, no new blocking findings and no failed same-origin assets or browser errors. Review the same commit in Vercel Preview at the agreed release stage, with the separate launch checks below still applicable.
+
+### Refinement verification
+
+December 22, 2026. The isolated production build and typecheck passed. The browser check covered 320, 390, 599, 600, 760, 761, 820, 880, 881, 960, 961, 1024 and 1440 px in both themes. Four axe-core WCAG scans (390 and 1440 px, light and dark) reported zero violations. Browser accessibility-tree checks confirmed the main, header, navigation and footer landmarks, heading structure and author-specific LinkedIn source link names. A physical phone and an actual screen reader remain part of the manual launch review.
+
+| Original findings | Result |
+| --- | --- |
+| A1 | Reproduced the previously obscured focus target in both directions. The focused links and rings scrolled into view above the sticky header's lower edge in both themes at 390 and 1440 px. Skip navigation and all five section anchors landed with visible headings and expected focus. |
+| A2 | Case descriptions remain in one column through 960 px. Their width at 760/761 px is 728/685 px, compared with the baseline 713/367 px. Capabilities use one, two or three columns as space permits. No horizontal page overflow across tested widths. |
+| A3, A4 | Retained the compact 72/48 px section padding and tightened the hero-to-work spacing on mobile as approved. Capabilities use the page background on mobile and the desktop surface band at larger widths, with the three-column reference grid at 1440 px. |
+| A5, F4, F5, F6, F7, F10 | Links identify Igor's LinkedIn profile as the source, section labels match, the active state has an underline, and the contact email is underlined. All four content navigation links have 44 px-high targets. Narrow links keep their intrinsic width and the 320 px navigation scrolls horizontally under synthesized touch. Both project URLs returned HTTP 200. |
+| F1, F2, F3, F8, F9, F11 | The working build uses the approved primary action, lead, case takeaways, project links after the details, prominent Provectus team-growth line, concise capabilities with contextual evidence links, and hiring-focused contact language. The first mobile case title starts at y=825 at 390 × 844, compared with y=921 in the baseline. |
+| F12, F13, F14 | The H1 wraps with “headless CMS” together at 320 and 390 px. Heading balance and prose wrapping were refined, and project summaries and details use constrained readable measures. |
+
+The technical re-audit scored 18/20 (Excellent), compared with 15/20. The independent follow-up design review scored 26/28 (93%, Excellent), compared with 21/28. The remaining P3 observations are the height of secondary text links and the density of capability tags. Those links are spaced apart and the tags retain useful skills evidence. The scoped source detector returned zero findings and the final browser overlays at 390 and 1440 px each flagged only the intentional role label above the headline. Three local production runs with simulated mobile network and CPU throttling measured LCP of 0.44–0.73 s and CLS below 0.001. Browser field performance and the other launch decisions below remain open until the release review.
+
+### Optional follow-up
+
+An Atheel architecture diagram would make the shared Next.js codebase, brand overrides and dedicated Azure DevOps pipelines easier to understand. It can be designed as one compact, responsive illustration from documented facts after the core case hierarchy is reviewed. Treat it as a separate proposed enhancement within the deferred visual case-study work until its content and publication clearance are agreed.
+
 ## Launch checks
 
 - [ ] **Copy and evidence** Verify dates, role and availability, project and employer names, personal contributions, and claims against the source material. Check figures such as component count, team growth, accessibility scope and bid preparation time before publishing.
@@ -128,5 +191,6 @@ The updated source passed `npm run build` and `npm run typecheck` locally. In th
 | 2026-12-21 | Review the hosted Vercel deployment against the approved desktop and mobile frames. | Browser checks and frame comparison complete. Mobile quote typography, footer, header design and release metadata follow-ups identified. |
 | 2026-12-21 | Keep the theme toggle, align mobile quote styles and tab order, and wait for confirmation of the Privacy notice URL. | Quote styles and tab order verified in a local production build. Privacy notice URL pending. |
 | 2026-12-21 | Deploy and test the mobile fixes in Vercel Preview. | Deployment `dpl_5X8xgcRu8aypRLJVyn4oczyLdrFA` ready. Hosted quote, keyboard and theme checks passed. |
+| 2026-12-22 | Approve the three-step refinement plan covering accessibility, hiring evidence and visual polish as a single PR. | Implemented and locally verified for PR review. The optional Atheel schematic remains a follow-up. |
 
 *Portfolio Strategy and Content Plan*, v1.0, December 21, 2026, is the source for positioning, launch criteria and follow-on ideas. When a change is agreed, update the affected section and add a dated decision with its effect on scope. When a milestone is complete, check it off and record the date and supporting evidence here.

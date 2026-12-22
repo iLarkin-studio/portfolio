@@ -10,9 +10,14 @@ export const sections = {
     lead: "Enterprise CMS projects I worked on through Include Agency.",
   },
   experience: { id: "experience", label: "Experience", title: "Experience" },
-  recommendations: { id: "recommendations", label: "References", title: "Recommendations" },
+  recommendations: { id: "recommendations", label: "Recommendations", title: "Recommendations" },
   capabilities: { id: "capabilities", label: "Capabilities", title: "What I bring" },
-  contact: { id: "contact", label: "Contact", title: "Have a platform to build, or one to take over?" },
+  contact: {
+    id: "contact",
+    label: "Contact",
+    title: "Hiring for a frontend platform or leadership role?",
+    lead: "Enterprise platform project enquiries are also welcome.",
+  },
 } as const;
 
 export const email = "zhavoronkin.i@gmail.com";
@@ -25,33 +30,36 @@ export const intro = {
   role: "Lead Frontend Engineer",
   headline: "Frontend lead for enterprise headless CMS",
   summary:
-    "I led frontend architecture for Adeera’s multi-brand Next.js platform on Optimizely and frontend support for Kerzner’s sites on Sitecore and Contentstack. At Provectus, I led frontend for six years and grew the team from 3 to 12 engineers.",
+    "I led frontend architecture for Adeera’s multi-brand Next.js platform and frontend support across 15+ Kerzner sites. At Provectus, I grew a frontend team from 3 to 12 engineers.",
   emailLabel: "Email me",
   workLabel: "See my work",
 };
 
 export const projects = [
   {
+    id: "atheel",
     title: "Atheel KAFD Hotel, Riyadh",
     context: "Adeera Hospitality, a PIF company · delivered through Include Agency",
-    role: "Lead frontend developer through production launch",
-    website: { label: "atheelkafd.com", href: "https://www.atheelkafd.com/" },
+    role: "Lead frontend developer",
+    website: { label: "Visit the live hotel site", href: "https://www.atheelkafd.com/" },
     summary:
-      "I led frontend architecture, implementation and estimation for Adeera’s multi-brand platform, working with the client’s design studio and brand agency.",
+      "Led frontend delivery through the launch of Atheel KAFD in English and Arabic, including direct booking.",
     details: [
-      "One Next.js codebase with a dedicated Azure DevOps pipeline per brand. Each build ships the shared code and the selected brand’s overrides.",
+      "Led architecture, implementation and estimation for one Next.js codebase. Each brand has a dedicated Azure DevOps pipeline and ships its own overrides.",
       "Designed the Optimizely content model for 28 CMS block types. About 70 shared components supported brand variants and Tailwind token overrides.",
-      "English and fully mirrored right-to-left Arabic layouts, with a third-party booking engine integrated end to end for direct bookings.",
+      "Implemented fully mirrored Arabic layouts and integrated a third-party booking engine end to end, working with the client’s design studio and brand agency.",
     ],
     stack: ["Next.js", "TypeScript", "Optimizely CMS (PaaS)", "Tailwind"],
   },
   {
+    id: "kerzner",
     title: "Kerzner International portfolio",
     context: "2025–2026 · Delivered through Include Agency",
     role: "Lead frontend developer",
     summary:
-      "I led frontend support for 15+ hotel, resort, attraction and restaurant sites with Kerzner’s product and marketing teams. That included Atlantis and One&Only sites on Sitecore JSS, plus The Link at One&Only One Za’abeel and its restaurants on Contentstack.",
+      "Led frontend support for 15+ Kerzner sites across Sitecore JSS and Contentstack.",
     details: [
+      "Supported Atlantis, One&Only and The Link at One&Only One Za’abeel, including its restaurants, with product and marketing teams.",
       "Led accessibility improvements toward WCAG 2.2 AA on a shared Sitecore template with 92 rendering components. The work covered semantic HTML, keyboard navigation, focus management and accessible forms.",
       "Integrated the SelfBook booking widget and added brand-specific theming on Sitecore.",
       "Added structured data for AI search on the Sitecore sites as part of ongoing support.",
@@ -65,18 +73,19 @@ export const projects = [
     },
   },
   {
+    id: "opti-accelerator",
     title: "Optimizely SaaS accelerator",
     context: "Include Agency’s product",
     role: "Lead frontend developer",
     website: {
-      label: "optimizely.includeagency.com",
+      label: "View the accelerator demo",
       href: "https://optimizely.includeagency.com",
     },
     summary:
-      "I led frontend development of Include Agency’s starter for multi-brand, multilingual sites. It was designed to get a branded Optimizely SaaS site running in hours, with right-to-left layouts and structured data for search and AI discovery.",
+      "Led frontend development of a multi-brand, multilingual Optimizely SaaS starter.",
     details: [
-      "30+ CMS components with Storybook previews.",
-      "120+ Vitest test files with coverage collected in CI.",
+      "Designed to get a branded site running in hours, with right-to-left layouts and structured data for search and AI discovery.",
+      "30+ CMS components previewed in Storybook and 120+ Vitest test files with coverage in CI.",
       "Generated TypeScript types from the Optimizely Graph schema and checked schema changes in CI.",
     ],
     stack: ["Next.js App Router", "Optimizely Graph", "Vitest"],
@@ -97,13 +106,14 @@ export const roles = [
     ],
   },
   {
+    id: "provectus",
     period: "Jul 2017 – Apr 2024",
     title: "Technical Team Lead (Frontend)",
     company: "Provectus · Odesa, Ukraine",
+    highlight: "Grew the frontend team from 3 to 12 engineers across three feature teams.",
     summary:
       "Promoted from Senior JavaScript Developer to Technical Team Lead in April 2018. Led frontend for six years on a US-based B2B financial SaaS platform.",
     details: [
-      "Grew the team from 3 to 12 engineers across 3 feature teams",
       "Moved the legacy frontend to Vue 2 and then Vue 3, one module at a time",
       "Generated API types from OpenAPI so breaking contract changes failed the build",
     ],
@@ -149,27 +159,31 @@ export const featuredRecommendation = {
 export const capabilities = [
   {
     title: "Frontend",
-    proof: "Built enterprise CMS platforms with React and Next.js, and led the staged Vue migration at Provectus.",
+    proof: "Enterprise CMS platforms and staged migration to Vue.",
     stack: ["Next.js", "React", "Vue", "TypeScript", "GraphQL", "Tailwind"],
   },
   {
     title: "Headless CMS",
-    proof: "Sitecore and Contentstack for Kerzner, Optimizely for Adeera and Include’s accelerator, DatoCMS for Aleta.io.",
+    proof: "Hospitality CMS platforms and DatoCMS work for Aleta.io.",
+    evidence: { label: "See CMS projects", href: `#${sections.work.id}` },
     stack: ["Sitecore JSS", "SitecoreAI", "Optimizely PaaS and SaaS", "Contentstack", "DatoCMS"],
   },
   {
     title: "Platform quality",
-    proof: "Integrated direct booking and Arabic RTL for Atheel KAFD. Led accessibility improvements and added structured data on Kerzner’s Sitecore sites.",
+    proof: "Booking, localized layouts, accessibility and structured data.",
+    evidence: { label: "See Kerzner support", href: "#kerzner" },
     stack: ["Multi-brand", "Arabic RTL", "Accessibility", "Structured data"],
   },
   {
     title: "Design to code",
-    proof: "Worked with design studios to plan component libraries and review the built interfaces against Figma.",
+    proof: "Component planning with design studios and Figma-to-code review.",
+    evidence: { label: "See the Atheel case", href: "#atheel" },
     stack: ["Figma", "Design tokens", "Component libraries"],
   },
   {
     title: "Leadership",
-    proof: "Grew a frontend team from 3 to 12 engineers and led it for six years.",
+    proof: "Team growth, delivery planning and engineering standards.",
+    evidence: { label: "See Provectus experience", href: "#provectus" },
     stack: ["Hiring and mentoring", "Estimates", "Code review standards"],
   },
   {
