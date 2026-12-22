@@ -108,10 +108,20 @@ export const projects = {
       label: "Delivered scope",
       title: "Layouts mirrored for Arabic",
       layouts: [
-        { language: "English", direction: "LTR" },
-        { language: "Arabic", direction: "RTL" },
+        {
+          language: "English",
+          direction: "LTR",
+          src: "/work/atheel-english.webp",
+          alt: "Atheel's English homepage with the hotel logo and text on the left and a Riyadh city photograph on the right.",
+        },
+        {
+          language: "Arabic",
+          direction: "RTL",
+          src: "/work/atheel-arabic.webp",
+          alt: "The same Atheel homepage in Arabic, with the logo and text on the right and the city photograph on the left.",
+        },
       ],
-      caption: "Illustrative layout schematic",
+      caption: "Matching sections of the live Atheel homepage, captured in English and Arabic.",
       bookingTitle: "Direct booking",
       bookingDescription: "Integrated the third-party booking engine end to end.",
     },
@@ -142,6 +152,14 @@ export const projects = {
       { value: 15, suffix: "+", label: "Sites supported" },
       { value: 92, label: "Shared Sitecore rendering components" },
     ],
+    image: {
+      src: "/work/kerzner-brand-sites.webp",
+      width: 1161,
+      height: 601,
+      alt: "One&Only The Palm's desktop website and Atlantis The Royal's mobile website shown together.",
+      caption: "Example brand websites from Include Agency’s Kerzner case study.",
+      source: "https://www.includeagency.com/experience/kerzner-sitecore",
+    },
     details: [
       "Supported Atlantis, One&Only and The Link at One&Only One Za’abeel, including its restaurants, with product and marketing teams.",
       "Led accessibility improvements toward WCAG 2.2 AA on the shared Sitecore template, covering semantic HTML, keyboard navigation, focus management and accessible forms.",
@@ -171,6 +189,13 @@ export const projects = {
       { value: 30, suffix: "+", label: "CMS components in Storybook" },
       { value: 120, suffix: "+", label: "Vitest test files with CI coverage" },
     ],
+    image: {
+      src: "/work/accelerator-storybook.webp",
+      width: 1680,
+      height: 760,
+      alt: "The accelerator's Storybook with a CMS component list, a selected gallery variant, and a preview of three sample room cards.",
+      caption: "Gallery component and its variants in the accelerator’s Storybook, using demo content.",
+    },
     workflow: {
       title: "Schema-driven type safety",
       steps: [

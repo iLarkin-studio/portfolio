@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { projects, type Metric, type ProjectInfo } from "./profile";
 import { Chips, Details, Testimonial } from "./profile-components";
 import WorkMotion from "./work-motion";
@@ -101,42 +102,56 @@ function Architecture() {
   );
 }
 
-function LayoutSchematic({ direction }: { direction: string }) {
-  return (
-    <div className="language-frame" dir={direction === "RTL" ? "rtl" : "ltr"} aria-hidden="true">
-      <div className="mini-header"><span /><span /></div>
-      <div className="mini-body">
-        <div className="mini-copy"><span /><span /><span /><span /></div>
-        <div className="mini-content" />
-      </div>
-      <div className="mini-footer" />
-    </div>
-  );
-}
-
 function DeliveryScope() {
   const { delivery, website } = projects.atheel;
   return (
     <div className="delivery-scope" data-work-motion="reveal">
       <p className="diagram-label">{delivery.label}</p>
       <h4>{delivery.title}</h4>
-      <figure className="language-schematic">
+      <figure className="language-evidence">
         <div className="language-visual">
-          {delivery.layouts.map(({ language, direction }) => (
+          {delivery.layouts.map(({ language, direction, src, alt }) => (
             <div key={language}>
               <span>{language} · {direction}</span>
-              <LayoutSchematic direction={direction} />
+              <Image
+                src={src}
+                alt={alt}
+                width={1425}
+                height={700}
+                sizes="(max-width: 760px) calc(100vw - 74px), (max-width: 1296px) calc(45vw - 34px), 565px"
+              />
             </div>
           ))}
         </div>
         <figcaption>{delivery.caption}</figcaption>
       </figure>
       <div className="booking-evidence">
-        <h4>{delivery.bookingTitle}</h4>
-        <p>{delivery.bookingDescription}</p>
+        <div>
+          <h4>{delivery.bookingTitle}</h4>
+          <p>{delivery.bookingDescription}</p>
+        </div>
+        <ProjectLink website={website} />
       </div>
-      <ProjectLink website={website} />
     </div>
+  );
+}
+
+function ProjectExhibit({ image }: {
+  image: { src: string; width: number; height: number; alt: string; caption: string; source?: string };
+}) {
+  return (
+    <figure className="project-exhibit">
+      <Image
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        sizes="(max-width: 960px) 90vw, (max-width: 1296px) 45vw, 608px"
+      />
+      <figcaption>
+        {image.source ? <a className="accent-link" href={image.source}>{image.caption}</a> : image.caption}
+      </figcaption>
+    </figure>
   );
 }
 
@@ -168,8 +183,8 @@ export default function SelectedWork() {
           <p className="project-summary">{atheel.summary}</p>
         </header>
         <div className="flagship-evidence">
-          <Architecture />
           <DeliveryScope />
+          <Architecture />
         </div>
         <div className="project-ownership">
           <h4>My contributions</h4>
@@ -189,6 +204,7 @@ export default function SelectedWork() {
           <ProjectHeading project={kerzner} />
           <p className="project-summary">{kerzner.summary}</p>
           <div className="project-proof" data-work-motion="reveal"><Metrics items={kerzner.metrics} /></div>
+          <ProjectExhibit image={kerzner.image} />
           <Details items={kerzner.details} />
           <Chips items={kerzner.stack} />
           <Testimonial {...kerzner.quote} className="project-quote" />
@@ -197,6 +213,7 @@ export default function SelectedWork() {
           <ProjectHeading project={accelerator} />
           <p className="project-summary">{accelerator.summary}</p>
           <div className="project-proof" data-work-motion="reveal"><Metrics items={accelerator.metrics} /></div>
+          <ProjectExhibit image={accelerator.image} />
           <AcceleratorWorkflow />
           <Details items={accelerator.details} />
           <Chips items={accelerator.stack} />

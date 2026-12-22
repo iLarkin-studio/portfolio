@@ -34,8 +34,8 @@
 
 .flagship-evidence {
   display: grid;
-  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
 }
 
 .architecture,
@@ -321,7 +321,7 @@
   letter-spacing: -0.025em;
 }
 
-.language-schematic {
+.language-evidence {
   margin-block-start: 12px;
 }
 
@@ -333,96 +333,32 @@
 
 .language-visual > div {
   display: grid;
+  min-width: 0;
   gap: 8px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
 }
 
-.language-frame {
-  display: grid;
-  gap: 10px;
-  aspect-ratio: 1.04;
-  min-width: 0;
-  padding: 12px 10px 10px;
-  border: 1px solid var(--line-strong);
-  background: var(--paper);
-}
-
-.mini-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-block-end: 1px solid var(--line);
-  padding-block-end: 8px;
-}
-
-.mini-header span:first-child {
-  width: 26%;
-  height: 4px;
-  background: var(--signal);
-}
-
-.mini-header span:last-child {
-  width: 42%;
-  height: 3px;
-  background: var(--line-strong);
-}
-
-.mini-body {
-  display: grid;
-  grid-template-columns: 1fr 0.8fr;
-  align-items: center;
-  gap: 8px;
-}
-
-.mini-copy {
-  display: grid;
-  align-items: start;
-  gap: 5px;
-}
-
-.mini-copy span {
-  height: 3px;
-  background: var(--line-strong);
-}
-
-.mini-copy span:first-child {
-  width: 65%;
-  height: 6px;
-  background: var(--ink);
-}
-
-.mini-copy span:nth-child(3) {
-  width: 85%;
-}
-
-.mini-copy span:last-child {
-  width: 50%;
-  height: 7px;
-  margin-block-start: 4px;
-  background: var(--signal);
-}
-
-.mini-content {
-  height: 45px;
+.language-visual img,
+.project-exhibit img {
+  display: block;
+  width: 100%;
+  height: auto;
   border: 1px solid var(--line);
-  background: var(--sunken);
 }
 
-.mini-footer {
-  height: 1px;
-  background: var(--line-strong);
-}
-
-.language-schematic figcaption {
+.language-evidence figcaption,
+.project-exhibit figcaption {
   margin-block-start: 12px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
 .booking-evidence {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   gap: 12px;
   margin-block-start: 12px;
   padding-block-start: 24px;
@@ -431,10 +367,11 @@
 
 .booking-evidence h4 {
   font-size: 20px;
+  margin-block-end: 8px;
 }
 
-.delivery-scope .project-website {
-  margin-block-start: 8px;
+.project-exhibit {
+  min-width: 0;
 }
 
 .project-ownership {
@@ -595,10 +532,6 @@
     padding: 24px;
   }
 
-  .language-visual {
-    max-width: 360px;
-  }
-
   .paired-projects {
     gap: 0;
   }
@@ -683,8 +616,13 @@
     font-size: 28px;
   }
 
-  .language-schematic {
+  .language-evidence {
     margin-block-start: 8px;
+  }
+
+  .language-visual,
+  .booking-evidence {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .project-ownership,
