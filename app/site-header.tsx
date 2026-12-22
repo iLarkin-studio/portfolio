@@ -18,7 +18,7 @@ function toggleTheme() {
   }
 }
 
-export default function SiteHeader() {
+export default function SiteHeader({ casePage = false }: { casePage?: boolean }) {
   const header = useRef<HTMLElement>(null);
   const mobileLinks = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState("top");
@@ -78,7 +78,7 @@ export default function SiteHeader() {
 
   // Each layout exposes one link row in the same order as its visible controls.
   const sectionLinks = navigation.map(({ id, label }) => (
-    <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}>
+    <a key={id} href={`${casePage ? "/" : ""}#${id}`} aria-current={!casePage && active === id ? "location" : undefined}>
       {label}
     </a>
   ));
@@ -86,7 +86,7 @@ export default function SiteHeader() {
   return (
     <header className="site-header" data-scrolled={scrolled} ref={header}>
       <nav className="container header-bar" aria-label="Portfolio sections">
-        <a className="wordmark" href="#top" aria-label={`${identity.name}, introduction`}>
+        <a className="wordmark" href={casePage ? "/#top" : "#top"} aria-label={`${identity.name}, introduction`}>
           {identity.name}
         </a>
         <div className="section-links section-links-desktop">{sectionLinks}</div>
