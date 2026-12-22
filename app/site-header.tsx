@@ -23,18 +23,22 @@ function toggleTheme() {
 
 export default function SiteHeader() {
   const header = useRef<HTMLElement>(null);
+  const mobileLinks = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState("top");
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
+    const headerElement = header.current;
+    if (!headerElement) return;
+
     const targets = Object.values(sections)
       .map(({ id }) => document.getElementById(id))
       .filter((target) => target !== null);
 
-    function updateNavigation() {
+    const updateNavigation = () => {
       const { scrollY, innerHeight } = window;
       const bottom = document.documentElement.scrollHeight;
-      const anchorLine = (header.current?.offsetHeight ?? 0) + 24;
+      const anchorLine = headerElement.offsetHeight + 24;
       const current = targets.findLast(
         (target) => target.getBoundingClientRect().top <= anchorLine,
       );
@@ -42,17 +46,38 @@ export default function SiteHeader() {
 
       setScrolled(scrollY > 0);
       setActive(atEnd ? contact.id : (current?.id ?? "top"));
-    }
+    };
 
+    const headerSize = new ResizeObserver(() => {
+      document.documentElement.style.setProperty("--header-height", `${headerElement.offsetHeight}px`);
+      updateNavigation();
+    });
+    headerSize.observe(headerElement);
     window.addEventListener("scroll", updateNavigation, { passive: true });
     window.addEventListener("resize", updateNavigation);
     updateNavigation();
 
     return () => {
+      headerSize.disconnect();
+      document.documentElement.style.removeProperty("--header-height");
       window.removeEventListener("scroll", updateNavigation);
       window.removeEventListener("resize", updateNavigation);
     };
   }, []);
+
+  useEffect(() => {
+    const links = mobileLinks.current;
+    const currentLink = links?.querySelector("a[aria-current]");
+    if (!links || !currentLink || links.contains(document.activeElement)) return;
+
+    const viewport = links.getBoundingClientRect();
+    const item = currentLink.getBoundingClientRect();
+    if (item.left < viewport.left + 5) {
+      links.scrollLeft += item.left - viewport.left - 5;
+    } else if (item.right > viewport.right - 5) {
+      links.scrollLeft += item.right - viewport.right + 5;
+    }
+  }, [active]);
 
   // Each layout exposes one link row in the same order as its visible controls.
   const sectionLinks = navigation.map(({ id, label }) => (
@@ -92,7 +117,7 @@ export default function SiteHeader() {
             </span>
           </button>
         </div>
-        <div className="section-links section-links-mobile">{sectionLinks}</div>
+        <div className="section-links section-links-mobile" ref={mobileLinks}>{sectionLinks}</div>
       </nav>
     </header>
   );
