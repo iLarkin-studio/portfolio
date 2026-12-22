@@ -3,6 +3,56 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import SiteHeader from "../../site-header";
 import { workCases } from "../../work-cases";
+import { projects } from "../../profile";
+
+function Architecture() {
+  const { shared, branches, caption } = projects.atheel.architecture;
+  return (
+    <figure className="case-architecture">
+      <div className="case-flow-source">
+        <strong>{shared.title}</strong>
+        <span>{shared.description}</span>
+        <span>28 CMS block types · ~70 shared components</span>
+      </div>
+      <div className="case-flow-split" aria-hidden="true" />
+      <div className="case-flow-branches">
+        {branches.map(({ id, pipeline, output }) => (
+          <div className="case-flow-column" key={id}>
+            <div className="case-flow-node">
+              <span>{pipeline.label}</span>
+              <strong>{pipeline.title}</strong>
+              <span>{pipeline.description.join(" · ")}</span>
+            </div>
+            <div className="case-flow-edge" aria-hidden="true" />
+            <div className="case-flow-node">
+              <span>{output.label}</span>
+              <strong>{output.title}</strong>
+              <span>{output.description.join(" · ")}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
+function LanguageExhibit() {
+  const { delivery, website } = projects.atheel;
+  return (
+    <figure className="case-page-image case-language-exhibit">
+      <div className="case-language-pair">
+        {delivery.layouts.map(({ language, direction, src, alt }) => (
+          <div key={language}>
+            <p>{language} · {direction}</p>
+            <Image src={src} alt={alt} width={1425} height={700} loading="eager" sizes="(max-width: 600px) 90vw, 380px" />
+          </div>
+        ))}
+      </div>
+      <figcaption>{delivery.caption} <a href={website.href}>{website.label}</a>.</figcaption>
+    </figure>
+  );
+}
 
 export const dynamicParams = false;
 
@@ -28,17 +78,19 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
             <p className="case-page-summary">{project.summary}</p>
             <p className="case-evidence">{project.evidence}</p>
           </header>
-          {project.image && (
+          {project.slug === "adeera" ? <LanguageExhibit /> : project.image && (
             <figure className="case-page-image">
               <Image src={project.image.src} alt={project.image.alt} width={project.image.width} height={project.image.height} loading="eager" sizes="(max-width: 760px) 90vw, 850px" />
               <figcaption>{project.image.source ? <a href={project.image.source}>{project.image.caption}</a> : project.image.caption}</figcaption>
             </figure>
           )}
           <div className="case-reading">
-            {project.sections.map(({ title, text }) => (
+            {project.sections.map(({ title, text, detail, exhibit }) => (
               <section key={title}>
                 <h2>{title}</h2>
                 <p>{text}</p>
+                {detail && <p>{detail}</p>}
+                {exhibit === "architecture" && <Architecture />}
               </section>
             ))}
           </div>
