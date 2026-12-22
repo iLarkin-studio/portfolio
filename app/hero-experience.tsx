@@ -74,7 +74,7 @@ export default function HeroExperience({ children }: { children: ReactNode }) {
                 className="hero-motion-control"
                 type="button"
                 disabled={!ready || reduced}
-                aria-label={reduced ? "Reduced motion enabled" : paused ? "Resume automatic focus and wave" : "Pause automatic focus and wave"}
+                aria-label={reduced ? "Static — reduced motion enabled" : paused ? "Resume automatic focus and wave" : "Pause automatic focus and wave"}
                 onClick={() => setPaused(value => !value)}
               >
                 {reduced ? "Static" : paused ? "Resume" : "Pause"}
