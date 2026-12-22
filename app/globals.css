@@ -447,9 +447,9 @@ section[id]:focus,
   position: relative;
   display: grid;
   grid-template-columns: minmax(100px, 232px) minmax(0, 1fr);
-  gap: 48px;
+  gap: 24px;
   padding-inline-start: 36px;
-  padding-block-end: 48px;
+  padding-block-end: 28px;
 }
 
 .role::before {
@@ -480,8 +480,11 @@ section[id]:focus,
 
 .role-description {
   display: grid;
-  gap: 12px;
+  gap: 8px;
+  max-width: 70ch;
 }
+
+.role:last-child { padding-block-end: 0; }
 
 .background {
   display: grid;
@@ -770,7 +773,50 @@ section[id]:focus,
 .approach-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px); }
 .approach-item { display: grid; align-content: start; gap: 10px; }
 .approach-item p { color: var(--muted); line-height: 1.6; }
-.exploration-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.recommendation-grid,
+.exploration-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 48px);
+}
+.recommendation-quote {
+  align-content: start;
+  grid-template-rows: 1fr auto;
+  gap: 24px;
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 24px;
+}
+.recommendation-quote blockquote { font-size: 19px; line-height: 1.5; }
+.recommendation-quote .attribution a { justify-self: start; }
+.radar-showcase { display: grid; gap: 20px; }
+.radar-example {
+  display: grid;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(16px, 3vw, 24px);
+  background: var(--surface);
+}
+.radar-example figcaption { font-size: 14px; font-weight: 600; }
+.radar-example ul { list-style: none; padding: 0; }
+.radar-example li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  border-block-start: 1px solid var(--line);
+  padding-block: 10px;
+}
+.radar-example small, .radar-example p { color: var(--muted); font-size: 14px; }
+.contact-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
+.contact-email { font-size: clamp(22px, 3vw, 36px); }
+.contact-linkedin { display: inline-flex; min-height: 44px; align-items: center; }
+@media (max-width: 760px) {
+  .recommendation-grid, .exploration-grid, .contact-body { grid-template-columns: minmax(0, 1fr); }
+  .recommendation-quote blockquote { font-size: 18px; }
+  .role { padding-block-end: 24px; }
+}
 @media (max-width: 599px) {
   .approach-grid { grid-template-columns: minmax(0, 1fr); }
   .section-links-mobile { justify-content: space-between; gap: 8px; }
