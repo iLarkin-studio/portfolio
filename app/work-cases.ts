@@ -10,6 +10,7 @@ type WorkCase = {
   summary: string;
   evidence: string;
   image?: CaseImage;
+  website?: { label: string; href: string };
   sections: { title: string; text: string; detail?: string; exhibit?: "architecture" | "team" | "migration" }[];
 };
 
@@ -61,14 +62,15 @@ export const workCases: WorkCase[] = [
     context: projects.accelerator.context,
     role: "Primary frontend engineer",
     summary: "Built a reusable multi-site and multilingual frontend foundation with Storybook, schema-driven type generation and automated CI checks.",
-    evidence: "30+ CMS components · 120+ Vitest test files",
+    evidence: "30+ CMS components · 120+ Vitest test files (Nov 2026)",
     image: projects.accelerator.image,
+    website: projects.accelerator.website,
     sections: [
-      { title: "Context and role", text: "I built Include Agency’s Optimizely SaaS accelerator as its primary frontend engineer. It was still in development when my contract ended in December 2026." },
-      { title: "Challenge and decisions", text: "The accelerator was designed to shorten the setup of branded sites through reusable components, multi-site and multi-locale support and right-to-left layouts." },
-      { title: "My contributions", text: "I developed the Next.js foundation, CMS content models and component library, with GraphQL schema-driven TypeScript generation, Storybook and CI checks for schema changes." },
-      { title: "Evidence and outcomes", text: "The November 2026 repository inventory included 30+ CMS components and 120+ Vitest test files with coverage in CI." },
-      { title: "Lessons", text: "Putting typed CMS contracts and component examples alongside the starter gives developers a consistent foundation to extend." },
+      { title: "Building a reusable frontend foundation", text: "I built Include Agency’s Optimizely SaaS accelerator as its primary frontend engineer, beginning in May 2026. The aim was to give new CMS projects a reusable foundation for branded sites across multiple markets." },
+      { title: "Designing for different brands and markets", text: "The starter combines multi-brand, multi-site and multi-locale support with role-based CMS management, right-to-left layouts and light and dark themes. It uses Next.js 16 App Router, React 19, Tailwind CSS 4 and Optimizely CMS SaaS with Optimizely Graph.", detail: "I designed content types for reusable blocks, page templates and content items and checked their GraphQL shapes against the CMS. The starter includes preconfigured frontend hosting and defaults for search and AI discoverability." },
+      { title: "Developer experience and delivery checks", text: "I built the reusable CMS component library and its Storybook examples. Node.js scripts generate TypeScript types from the Optimizely Graph schema, and CI checks schema synchronization, with scheduled type refreshes.", detail: "Pre-commit gates and automated Vitest checks with coverage support the development workflow. Across Include Agency, I introduced a common PR process with automated checks, developer verification steps and assigned reviewers to catch code-level issues before QA." },
+      { title: "Evidence and maturity", text: "The November 2026 repository inventory recorded 30+ CMS components and 120+ Vitest test files with coverage in CI. The test figure counts files, each of which can contain multiple tests.", detail: "The accelerator was designed to take a new Optimizely CMS project to a branded, production-ready site in hours. It remained in development, with no client rollout when my contract ended in December 2026. The setup time was a design goal." },
+      { title: "What I took from the project", text: "A reusable starter needs both a flexible content model and a dependable development workflow. Typed CMS contracts, component examples and automated checks give teams a consistent foundation to extend." },
     ],
   },
   {
@@ -80,11 +82,11 @@ export const workCases: WorkCase[] = [
     evidence: "15+ sites supported · 92 shared Sitecore rendering components",
     image: projects.kerzner.image,
     sections: [
-      { title: "Context and role", text: "Through Include Agency, I led a two-person frontend team supporting Kerzner’s hotel, resort, attraction and restaurant sites in 2025–2026." },
-      { title: "Challenge and decisions", text: "The existing Sitecore and Contentstack sites required brand-specific updates and ongoing support. Shared Sitecore rendering components provided a common place to improve accessibility." },
-      { title: "My contributions", text: "I led accessibility work toward WCAG 2.2 AA, integrated the SelfBook booking widget, added brand-specific theming and implemented structured data for AI search on Sitecore sites." },
-      { title: "Evidence and outcomes", text: "Our support covered 15+ sites. The existing global Sitecore template contained 92 shared rendering components." },
-      { title: "Lessons", text: "Improvements to shared components can benefit multiple brand sites while preserving their individual experiences." },
+      { title: "Supporting an established hospitality portfolio", text: "Through Include Agency, I led a two-person frontend team supporting Kerzner’s hotel, resort, attraction and restaurant sites in 2025–2026, working closely with its product and marketing teams.", detail: "Include Agency had an established relationship with Kerzner and the existing shared Sitecore platform was developed by the wider team before my involvement." },
+      { title: "Shared foundations and distinct brands", text: "The Sitecore sites included Atlantis, Aquaventure World, Bab Al Shams and One&Only. The Link at One&Only One Za’abeel and its restaurant sites used Contentstack. The existing Sitecore global template combined Next.js 11, Sitecore JSS 16 and Uniform.", detail: "I worked within that shared component architecture, supporting individual sites while adding brand-specific theming on Sitecore." },
+      { title: "Accessibility and booking", text: "I led the accessibility program toward WCAG 2.2 AA, addressing semantic HTML, keyboard navigation, focus management and accessible forms and booking flows. I also integrated the SelfBook booking widget on Sitecore.", detail: "Responsive and cross-browser verification were part of our wider delivery practices, including real-device iOS Safari testing. When third-party booking integrations failed, I investigated production incidents and escalated vendor issues to the responsible team." },
+      { title: "Evidence and outcomes", text: "Our support covered 15+ sites. The existing global Sitecore template contained 92 shared rendering components in the November 2026 repository inventory, providing a common surface for accessibility remediation. Beyond ongoing support, I added structured data for AI search on Sitecore sites." },
+      { title: "What I took from the project", text: "Working with an established platform calls for careful changes to shared components, responsive checks and collaboration with the people responsible for each brand experience." },
     ],
   },
 ];

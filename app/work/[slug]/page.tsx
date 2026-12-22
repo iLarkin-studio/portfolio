@@ -123,6 +123,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
               <figcaption>{project.image.source ? <a href={project.image.source}>{project.image.caption}</a> : project.image.caption}</figcaption>
             </figure>
           )}
+          {project.website && <p className="case-reading"><a className="case-link" href={project.website.href}>{project.website.label}</a></p>}
           <div className="case-reading">
             {project.sections.map(({ title, text, detail, exhibit }) => (
               <section key={title}>
