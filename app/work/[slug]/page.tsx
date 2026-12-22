@@ -54,6 +54,45 @@ function LanguageExhibit() {
   );
 }
 
+function TeamGrowth() {
+  return (
+    <figure className="case-architecture">
+      <div className="case-team-growth">
+        <div><strong>3</strong><span>Initial engineers</span></div>
+        <span aria-hidden="true">→</span>
+        <div><strong>12</strong><span>Engineers at peak</span></div>
+      </div>
+      <div className="case-team-groups">
+        <div className="case-flow-node">Feature team</div>
+        <div className="case-flow-node">Feature team</div>
+        <div className="case-flow-node">Feature team</div>
+      </div>
+      <figcaption>One frontend team across three Scrum feature teams, supported by shared standards and developing sub-team leads. Individual team sizes are not represented.</figcaption>
+    </figure>
+  );
+}
+
+function Migration() {
+  return (
+    <figure className="case-architecture">
+      <div className="case-flow-source">
+        <strong>Micro-frontend architecture</strong>
+        <span>Dependency injection</span>
+      </div>
+      <div className="case-flow-split" aria-hidden="true" />
+      <div className="case-flow-branches">
+        <div className="case-flow-node"><strong>Legacy modules</strong><span>Continue to run during migration</span></div>
+        <div className="case-flow-node"><strong>Vue modules</strong><span>Introduced incrementally</span></div>
+      </div>
+      <div className="case-migration-result">
+        <strong>Completed and stabilized</strong>
+        <span>4 modules + embedded online store</span>
+      </div>
+      <figcaption>Conceptual view of coexistence during the transition. The migration proceeded module by module over about a year.</figcaption>
+    </figure>
+  );
+}
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -91,6 +130,8 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
                 <p>{text}</p>
                 {detail && <p>{detail}</p>}
                 {exhibit === "architecture" && <Architecture />}
+                {exhibit === "team" && <TeamGrowth />}
+                {exhibit === "migration" && <Migration />}
               </section>
             ))}
           </div>
