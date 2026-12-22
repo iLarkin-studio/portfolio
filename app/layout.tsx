@@ -5,6 +5,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import "./selected-work.css";
 import { identity, intro } from "./profile";
+import SiteFooter from "./site-footer";
 
 export const metadata: Metadata = {
   title: `${identity.name} | ${intro.role}`,
@@ -28,7 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: restoreTheme }} />
       </head>
-      <body>{children}</body>
+      <body>{children}<SiteFooter /></body>
     </html>
   );
 }

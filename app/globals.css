@@ -614,11 +614,41 @@ section[id]:focus,
 }
 
 .footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
   border-block-start: 1px solid var(--line);
   padding-block: 24px 40px;
   color: var(--muted);
   font-size: 14px;
   line-height: 1.55;
+}
+
+.privacy-page a {
+  overflow-wrap: anywhere;
+}
+
+.privacy-preference {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.privacy-preference .button {
+  background: var(--paper);
+  cursor: pointer;
+  white-space: normal;
+  text-align: left;
+}
+
+.privacy-preference .button:hover {
+  background: var(--sunken);
+}
+
+.privacy-preference p {
+  color: var(--muted);
+  font-size: 15px;
 }
 
 @media (max-width: 1023px) {

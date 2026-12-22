@@ -5,7 +5,6 @@ import {
   approach,
   email,
   recommendations,
-  identity,
   intro,
   linkedIn,
   roles,
@@ -156,11 +155,6 @@ export default function Portfolio() {
           </div>
         </section>
       </main>
-      <footer className="site-footer">
-        <div className="container footer-bar">
-          <p>© 2026 {identity.name}, Bucharest · ILarkin S.R.L.</p>
-        </div>
-      </footer>
     </>
   );
 }
