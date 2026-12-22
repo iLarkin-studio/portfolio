@@ -161,6 +161,8 @@ December 22, 2026. The isolated production build and typecheck passed. The brows
 
 The technical re-audit scored 18/20 (Excellent), compared with 15/20. The independent follow-up design review scored 26/28 (93%, Excellent), compared with 21/28. The remaining P3 observations are the height of secondary text links and the density of capability tags. Those links are spaced apart and the tags retain useful skills evidence. The scoped source detector returned zero findings and the final browser overlays at 390 and 1440 px each flagged only the intentional role label above the headline. Three local production runs with simulated mobile network and CPU throttling measured LCP of 0.44–0.73 s and CLS below 0.001. Browser field performance and the other launch decisions below remain open until the release review.
 
+The first Git-triggered branch preview completed its build and returned a 404 for the homepage. The project framework preset was unset. The PR pins the Next.js framework in `vercel.json` using the [documented project configuration](https://vercel.com/docs/project-configuration/vercel-json#framework). The existing Git deployment exclusions are retained.
+
 ### Optional follow-up
 
 An Atheel architecture diagram would make the shared Next.js codebase, brand overrides and dedicated Azure DevOps pipelines easier to understand. It can be designed as one compact, responsive illustration from documented facts after the core case hierarchy is reviewed. Treat it as a separate proposed enhancement within the deferred visual case-study work until its content and publication clearance are agreed.
