@@ -26,6 +26,12 @@
   color-scheme: dark;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -267,8 +273,14 @@ section[id]:focus,
 
 .hero-content {
   display: grid;
-  gap: 32px;
+  gap: 16px;
   max-width: 792px;
+}
+
+.hero-context {
+  display: grid;
+  align-content: center;
+  gap: 24px;
 }
 
 .eyebrow {
@@ -289,7 +301,6 @@ section[id]:focus,
 
 .hero-lead {
   max-width: 600px;
-  margin-block-start: 24px;
   color: var(--muted);
   font-size: 18px;
   line-height: 1.6;
@@ -342,26 +353,9 @@ section[id]:focus,
   line-height: 1.6;
 }
 
-.project-list {
-  border-block-end: 1px solid var(--line);
-}
-
-.project {
-  display: grid;
-  grid-template-columns: 38% minmax(0, 1fr);
-  column-gap: 48px;
-  border-block-start: 1px solid var(--line);
-  padding-block: 48px;
-}
-
-.project-lead,
-.project-details {
+.project-lead {
   display: grid;
   align-content: start;
-  gap: 24px;
-}
-
-.project-lead {
   justify-items: start;
   gap: 8px;
 }
@@ -398,11 +392,6 @@ section[id]:focus,
   font-size: 18px;
   font-weight: 600;
   line-height: 1.5;
-  text-wrap: pretty;
-}
-
-.project-details .details {
-  max-width: 72ch;
   text-wrap: pretty;
 }
 
@@ -538,8 +527,6 @@ section[id]:focus,
 }
 
 .project-quote {
-  grid-column: 2;
-  margin-block-start: 48px;
   padding-inline-start: 24px;
   font-size: 18px;
   line-height: 1.6;
@@ -647,6 +634,32 @@ section[id]:focus,
   }
 }
 
+@media (min-width: 1100px) {
+  .hero-content {
+    max-width: none;
+    grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+    column-gap: 64px;
+    align-items: center;
+  }
+
+  .hero h1 {
+    max-width: none;
+  }
+
+  .hero-context {
+    padding-block-start: 20px;
+    gap: 20px;
+  }
+
+  .hero-lead {
+    max-width: 60ch;
+  }
+
+  .hero-context .availability {
+    max-width: 48ch;
+  }
+}
+
 @media (max-width: 880px) {
   :root {
     --header-height: 117px;
@@ -687,7 +700,11 @@ section[id]:focus,
   }
 
   .hero-content {
-    gap: 24px;
+    gap: 12px;
+  }
+
+  .hero-context {
+    gap: 20px;
   }
 
   .hero h1 {
@@ -695,21 +712,6 @@ section[id]:focus,
     font-size: clamp(34px, 10.3vw, 40px);
   }
 
-  .hero-lead {
-    margin-block-start: 16px;
-  }
-}
-
-@media (max-width: 960px) {
-  .project {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-
-  .project-quote {
-    grid-column: auto;
-    margin-block-start: 8px;
-  }
 }
 
 @media (min-width: 761px) {
@@ -746,10 +748,6 @@ section[id]:focus,
 
   #work .section-body {
     gap: 24px;
-  }
-
-  .project {
-    padding-block: 24px 32px;
   }
 
   .project-quote {

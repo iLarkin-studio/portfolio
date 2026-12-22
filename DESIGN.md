@@ -76,9 +76,12 @@ Do:
 - Do use approved project screenshots, diagrams or other artifacts when they illuminate evidence.
 - Do keep neutral chips, underlined evidence links and a clear main action.
 - Do compare local rendered changes at 390 and 1440 px and around the affected breakpoints, including 320 px.
-Components (13): Sticky header, Actions and links, Project row, Experience, Recommendations, Contact and footer, Primary action, Outline action, Theme toggle, Section navigation, Stack chip, Featured recommendation, Capability group
+Components (15): Sticky header, Actions and links, Selected work cases, Architecture diagram, Metric evidence, Experience, Recommendations, Contact and footer, Primary action, Outline action, Theme toggle, Section navigation, Stack chip, Featured recommendation, Capability group
 Map: app/globals.css
 Map: app/page.tsx
+Map: app/selected-work.tsx
+Map: app/selected-work.css
+Map: app/work-motion.tsx
 Map: app/site-header.tsx
 Map: app/profile.ts
 Map: docs/PORTFOLIO_PLAN.md

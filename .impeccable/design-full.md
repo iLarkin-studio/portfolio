@@ -72,6 +72,8 @@ components:
 
 **Source of truth** — merged `main` at `39a5f56` (PR #2, December 22, 2026). Use [globals.css](app/globals.css) for styles and tokens, [page.tsx](app/page.tsx) and [site-header.tsx](app/site-header.tsx) for component behavior, and [profile.ts](app/profile.ts) for content. The approved ILarkin Profile v2 [desktop (1440 px)](https://www.figma.com/design/kvkYbfiZDKDOZnRKkmsKpf?node-id=104-847) and [mobile (390 px)](https://www.figma.com/design/kvkYbfiZDKDOZnRKkmsKpf?node-id=104-895) frames establish the visual identity. [PORTFOLIO_PLAN.md](docs/PORTFOLIO_PLAN.md) records the approved refinements and launch checks.
 
+The approved December 22 evidence-led refinement defines the updated intro and Selected Work composition. The case layout and diagrams are in `app/selected-work.tsx` and `app/selected-work.css`, with viewport motion in `app/work-motion.tsx`.
+
 ### Decisions since Figma
 
 | Area | Merged implementation to preserve |
@@ -105,8 +107,8 @@ The Impeccable [sidecar](.impeccable/design.json) uses the source tokens and gen
 
 Hanken Grotesk Variable and JetBrains Mono Variable are bundled locally via Fontsource in [layout.tsx](app/layout.tsx). Use the frontmatter roles for text hierarchy.
 
-- **Display** — hero H1, 56 px desktop, `clamp(34px, 10.3vw, 40px)` through 880 px. Max 680 px.
-- **Heading / title** — H2 30 px (24 px through 760 px), H3 20 px. Featured quote follows H2 style on desktop and 20 px/1.3 on mobile.
+- **Display** — hero H1, 56 px desktop, `clamp(34px, 10.3vw, 40px)` through 880 px. The desktop split introduction fills the left column. The stacked introduction limits the headline to 680 px.
+- **Heading / title** — H2 30 px (24 px through 760 px), H3 20 px. The flagship project title uses 30–42 px and metric values use 32–42 px with tabular figures. Featured quote follows H2 style on desktop and 20 px/1.3 on mobile.
 - **Lead / takeaway** — 18 px supporting lead and semibold project or experience takeaway. Lead section copy becomes 16 px/1.65 through 760 px. Hero lead remains 18 px.
 - **Body / small** — 16 px default at 1.65, 14 px supporting metadata at 1.55. Timeline dates use tabular numbers.
 - **Eyebrow / chip** — 12 px mono. Eyebrows uppercase with tracked lettering, chips regular and sentence case.
@@ -116,13 +118,14 @@ Balance headings and use pretty wrapping for paragraphs. Keep hero lead within 6
 
 ## Layout
 
-The common container has a 1200 px maximum width with fluid gutters. Align headers, content and closing bands to that container. Space on a 4 px rhythm with 8/12/16/24 px component gaps and 32/40/48 px group gaps. Section padding and gap follow the tokens above. Hero padding is 64 px top / 56 px bottom with a 32 px content gap, reducing to 32 px vertical / 24 px gap through 880 px. Mobile Work begins with 24 px top padding and a 24 px group gap.
+The common container has a 1200 px maximum width with fluid gutters. Align headers, content and closing bands to that container. Space on a 4 px rhythm with 8/12/16/24 px component gaps and 32/40/48 px group gaps. Section padding and gap follow the tokens above. Hero padding is 64 px top / 56 px bottom with a 64 px column gap on wide desktop and a 16 px gap when stacked, reducing to 32 px vertical / 12 px gap through 880 px. Mobile Work begins with 24 px top padding and a 24 px group gap.
 
 | Viewport | Behavior |
 | --- | --- |
 | 1024 px and above | Three capability columns |
-| 961 px and above | Two-column project rows (38% lead + 48 px gap + flexible detail) |
-| 960 px and below | Project rows stack with 24 px gap and the quote follows details |
+| 1100 px and above | Split introduction, with headline and supporting content separated by a 64 px gap |
+| 961 px and above | Flagship evidence uses an architecture and delivery-scope layout. Kerzner and the accelerator sit side by side. |
+| 960 px and below | Flagship evidence and supporting cases stack with 24 px case gaps. The client quote follows the Kerzner evidence. |
 | 881 px and above | Single-row sticky navigation |
 | 880 px and below | Two-row header, horizontal section links, compact hero |
 | 761 px and above | Capabilities surface band with 1 px strong rules, two-column role and background layouts |
@@ -146,8 +149,9 @@ Controls have 6 px corners and technical chips have 4 px corners. Content rows a
 | --- | --- |
 | Sticky header | Personal-name link to top, Work / Experience / Recommendations / Capabilities anchors, outlined Contact, 44 × 44 px moon/sun button with 20 px icon. Hairline appears on scroll. Inactive links are muted, hover/current links ink, current section uses a 2 px accent underline and `aria-current="location"`. Mobile keeps the visible tab order and scrolls the active link into view when focus is outside the row. |
 | Actions and links | Primary and outline share 44 px minimum height, a 1.5 px border, 11 px block / 16 px inline padding and 6 px corners. Primary hover swaps to ink/paper. Outline hover/current fills with sunken. Theme toggle hover uses ink/sunken. Inline evidence links are underlined accent text. Contact email has a muted underline that changes to signal on hover. |
-| Hero and section heading | Role eyebrow, approved headline, concise lead, two actions and a signal-dot availability line. Section heading uses H2 and optional muted lead with 16 px gap. Availability and status are expressed in text. |
-| Project row | Hairline-separated article with title, client/agency context and role bar alongside outcome takeaway, implementation details, neutral chips and optional descriptive link. Desktop row padding is 48 px, reducing to 24 px top / 32 px bottom through 760 px. Client quote sits with its project, aligned to details on desktop. |
+| Hero and section heading | Role eyebrow and approved headline on the left at desktop, concise lead, two actions and a signal-dot availability line on the right. Content stacks below 1100 px. Section heading uses H2 and optional muted lead with 16 px gap. Availability and status are expressed in text. |
+| Selected work | Hairline-separated cases with title, agency/client context, role bar, outcome takeaway, personal contributions, neutral chips and evidence links. Atheel has a full-width flagship layout with architecture, scope and contributions. Kerzner and the accelerator feature separate metric bands, a contextual testimonial and a schema workflow. |
+| Architecture and evidence | Use flat tonal surfaces, aligned nodes, uniform arrows with explicit direction and a dashed illustrative branch. The layout schematic demonstrates LTR/RTL mirroring. Metric values reserve their final width. Diagrams retain legible text and meaning in both themes. |
 | Experience | Newest-first timeline with an ink dot on each role and a line-strong rail ending at the final role. Tabular date column up to 232 px, 48 px column gap and role spacing, 36 px rail inset. Mobile uses 12 px row gap, 24 px inset and 32 px role spacing. Education and languages follow behind a rule. |
 | Recommendations | Semantic figure, blockquote and figcaption. Project quote is 18 px/1.6 with 24 px inset (mobile 16 px/1.65, 20 px inset). Featured quote max 896 px, 36 px inset (20 px mobile), 24 px gap to attribution. Attach name, relationship and descriptive source link. |
 | Capability group and chips | H3, short proof sentence, wrapped neutral chips and optional evidence link. Chips are static list items with 4 × 8 px padding and 8 px gap. Grid gap clamps from 32–48 px. |
@@ -158,7 +162,7 @@ Controls have 6 px corners and technical chips have 4 px corners. Content rows a
 - Keep native links/buttons, semantic landmarks and heading order, named navigation, accessible labels for icon actions, and the first-tab skip link. Mark programmatically focusable deep-link targets with `tabIndex={-1}`.
 - Preserve global `:focus-visible` with a 2 px accent outline and 4 px offset. The CSS suppresses the outline on structural focus targets. Keep actual interactive focus visible below the sticky header.
 - Aim for at least 44 px control targets where practical. Existing inline links use text sizing and spacing. Verify text contrast (WCAG 2.2 AA target), current-section cues, keyboard order, zoom/reflow and screen-reader labels in both themes.
-- Preserve the current static motion behavior with native anchor jumps, immediate theme/state changes and scroll-driven navigation state. Any future transition must serve a clear purpose, respect `prefers-reduced-motion` and retain immediate access to content.
+- Use native smooth anchor navigation with immediate jumps for reduced motion. Theme and navigation state changes remain immediate. Selected Work uses lazy-loaded GSAP timelines and tweens for once-only connector draws, short reveals and count-up metrics, with viewport observation for triggering and offscreen cancellation. Final values are server-rendered, and scoped GSAP contexts restore the default state when complete, interrupted, hidden or when reduced motion is enabled.
 
 ## Do's and Don'ts
 
@@ -166,7 +170,7 @@ Controls have 6 px corners and technical chips have 4 px corners. Content rows a
 
 - **Do** use the existing shared CSS roles, container, heading hierarchy, section rhythm and native link/button states on future pages.
 - **Do** design case studies around the problem, personal contribution, delivered scope, key decisions and supported outcomes. Keep project context and agency/client credit immediately visible.
-- **Do** use approved project screenshots, diagrams or other artifacts when they illuminate evidence. Keep captions, legible labels and responsive reading order. Treat visual case-study layouts as future work subject to review.
+- **Do** use approved project screenshots, diagrams or other artifacts when they illuminate evidence. Keep captions, legible labels and responsive reading order.
 - **Do** keep neutral chips, underlined evidence links and a clear main action. Make it easy to return to work, experience and contact.
 - **Do** compare local rendered changes at 390 and 1440 px and around the affected breakpoints, including 320 px. Check both themes, keyboard navigation and reduced motion. Follow the established [portfolio plan](docs/PORTFOLIO_PLAN.md) for broader verification and publication.
 

@@ -35,8 +35,25 @@ export const intro = {
   workLabel: "See my work",
 };
 
-export const projects = [
-  {
+export type Metric = {
+  value: number;
+  label: string;
+  prefix?: string;
+  suffix?: string;
+};
+
+export type ProjectInfo = {
+  id: string;
+  title: string;
+  context: string;
+  role: string;
+  summary: string;
+  stack: string[];
+  website?: { label: string; href: string };
+};
+
+export const projects = {
+  atheel: {
     id: "atheel",
     title: "Atheel KAFD Hotel, Riyadh",
     context: "Adeera Hospitality, a PIF company · delivered through Include Agency",
@@ -44,23 +61,90 @@ export const projects = [
     website: { label: "Visit the live hotel site", href: "https://www.atheelkafd.com/" },
     summary:
       "Led frontend delivery through the launch of Atheel KAFD in English and Arabic, including direct booking.",
-    details: [
-      "Led architecture, implementation and estimation for one Next.js codebase. Each brand has a dedicated Azure DevOps pipeline and ships its own overrides.",
-      "Designed the Optimizely content model for 28 CMS block types. About 70 shared components supported brand variants and Tailwind token overrides.",
-      "Implemented fully mirrored Arabic layouts and integrated a third-party booking engine end to end, working with the client’s design studio and brand agency.",
+    architecture: {
+      title: "Multi-brand frontend architecture",
+      subtitle: "Build-time brand selection",
+      shared: {
+        label: "Shared platform",
+        title: "1 Next.js codebase",
+        description: "Common component base",
+        metrics: [
+          { value: 28, label: "Optimizely CMS block types" },
+          { value: 70, prefix: "~", label: "Shared components" },
+        ],
+      },
+      branches: [
+        {
+          id: "live",
+          pipeline: {
+            label: "Dedicated pipeline",
+            title: "Azure DevOps",
+            description: ["Brand variants + Tailwind token overrides"],
+          },
+          output: {
+            label: "Production launch",
+            title: "Atheel KAFD",
+            description: ["English · Arabic RTL", "Direct booking"],
+          },
+        },
+        {
+          id: "repeat",
+          pipeline: {
+            label: "Repeat per brand",
+            title: "Azure DevOps",
+            description: ["Dedicated pipeline + own overrides"],
+          },
+          output: {
+            label: "Illustrative build",
+            title: "Brand-specific site",
+            description: ["Independent deployment"],
+          },
+        },
+      ],
+      caption:
+        "Each brand ships a separate build, selecting its own overrides and falling back to the shared base.",
+    },
+    delivery: {
+      label: "Delivered scope",
+      title: "Layouts mirrored for Arabic",
+      layouts: [
+        { language: "English", direction: "LTR" },
+        { language: "Arabic", direction: "RTL" },
+      ],
+      caption: "Illustrative layout schematic",
+      bookingTitle: "Direct booking",
+      bookingDescription: "Integrated the third-party booking engine end to end.",
+    },
+    contributions: [
+      {
+        title: "Architecture & estimation",
+        description: "Led frontend architecture, implementation and estimation for the multi-brand platform.",
+      },
+      {
+        title: "Content modeling",
+        description: "Designed the Optimizely content model and shared component variants with per-brand Tailwind token overrides.",
+      },
+      {
+        title: "Production delivery",
+        description: "Implemented fully mirrored Arabic layouts and integrated a third-party booking engine end to end, working with the client’s design studio and brand agency.",
+      },
     ],
     stack: ["Next.js", "TypeScript", "Optimizely CMS (PaaS)", "Tailwind"],
   },
-  {
+  kerzner: {
     id: "kerzner",
     title: "Kerzner International portfolio",
     context: "2025–2026 · Delivered through Include Agency",
     role: "Lead frontend developer",
     summary:
       "Led frontend support for 15+ Kerzner sites across Sitecore JSS and Contentstack.",
+    metrics: [
+      { value: 15, suffix: "+", label: "Sites supported" },
+      { value: 92, label: "Shared Sitecore rendering components" },
+    ],
     details: [
       "Supported Atlantis, One&Only and The Link at One&Only One Za’abeel, including its restaurants, with product and marketing teams.",
-      "Led accessibility improvements toward WCAG 2.2 AA on a shared Sitecore template with 92 rendering components. The work covered semantic HTML, keyboard navigation, focus management and accessible forms.",
+      "Led accessibility improvements toward WCAG 2.2 AA on the shared Sitecore template, covering semantic HTML, keyboard navigation, focus management and accessible forms.",
       "Integrated the SelfBook booking widget and added brand-specific theming on Sitecore.",
       "Added structured data for AI search on the Sitecore sites as part of ongoing support.",
     ],
@@ -72,7 +156,7 @@ export const projects = [
       sourceUrl: recommendationSource,
     },
   },
-  {
+  accelerator: {
     id: "opti-accelerator",
     title: "Optimizely SaaS accelerator",
     context: "Include Agency’s product",
@@ -83,14 +167,25 @@ export const projects = [
     },
     summary:
       "Led frontend development of a multi-brand, multilingual Optimizely SaaS starter.",
+    metrics: [
+      { value: 30, suffix: "+", label: "CMS components in Storybook" },
+      { value: 120, suffix: "+", label: "Vitest test files with CI coverage" },
+    ],
+    workflow: {
+      title: "Schema-driven type safety",
+      steps: [
+        { title: "Optimizely Graph", description: "Schema" },
+        { title: "Generated types", description: "TypeScript" },
+        { title: "CI schema check", description: "Validation" },
+      ],
+    },
     details: [
       "Designed to get a branded site running in hours, with right-to-left layouts and structured data for search and AI discovery.",
-      "30+ CMS components previewed in Storybook and 120+ Vitest test files with coverage in CI.",
       "Generated TypeScript types from the Optimizely Graph schema and checked schema changes in CI.",
     ],
     stack: ["Next.js App Router", "Optimizely Graph", "Vitest"],
   },
-];
+};
 
 export const roles = [
   {
