@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T09:03:26.452Z",
+  "title": "Design System: ILarkin Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper-light": {
+        "role": "neutral",
+        "displayName": "Page background (light)",
+        "canonical": "#f3f3f1",
+        "tonalRamp": [
+          "oklch(15% 0.001 106.4)",
+          "oklch(26% 0.002 106.4)",
+          "oklch(38% 0.003 106.4)",
+          "oklch(50% 0.003 106.4)",
+          "oklch(62% 0.003 106.4)",
+          "oklch(74% 0.002 106.4)",
+          "oklch(85% 0.001 106.4)",
+          "oklch(95% 0.000 106.4)"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Page background (dark)",
+        "canonical": "#121316",
+        "tonalRamp": [
+          "oklch(15% 0.002 271.1)",
+          "oklch(26% 0.004 271.1)",
+          "oklch(38% 0.006 271.1)",
+          "oklch(50% 0.006 271.1)",
+          "oklch(62% 0.006 271.1)",
+          "oklch(74% 0.005 271.1)",
+          "oklch(85% 0.003 271.1)",
+          "oklch(95% 0.001 271.1)"
+        ]
+      },
+      "surface-light": {
+        "role": "neutral",
+        "displayName": "Surface (light)",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(50% 0.000 0)",
+          "oklch(62% 0.000 0)",
+          "oklch(74% 0.000 0)",
+          "oklch(85% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Surface (dark)",
+        "canonical": "#1a1c20",
+        "tonalRamp": [
+          "oklch(15% 0.003 264.4)",
+          "oklch(26% 0.005 264.4)",
+          "oklch(38% 0.008 264.4)",
+          "oklch(50% 0.008 264.4)",
+          "oklch(62% 0.008 264.4)",
+          "oklch(74% 0.007 264.4)",
+          "oklch(85% 0.004 264.4)",
+          "oklch(95% 0.001 264.4)"
+        ]
+      },
+      "sunken-light": {
+        "role": "neutral",
+        "displayName": "Sunken surface (light)",
+        "canonical": "#eaeae6",
+        "tonalRamp": [
+          "oklch(15% 0.002 106.5)",
+          "oklch(26% 0.003 106.5)",
+          "oklch(38% 0.005 106.5)",
+          "oklch(50% 0.005 106.5)",
+          "oklch(62% 0.005 106.5)",
+          "oklch(74% 0.005 106.5)",
+          "oklch(85% 0.003 106.5)",
+          "oklch(95% 0.001 106.5)"
+        ]
+      },
+      "sunken-dark": {
+        "role": "neutral",
+        "displayName": "Sunken surface (dark)",
+        "canonical": "#08090a",
+        "tonalRamp": [
+          "oklch(15% 0.001 246.3)",
+          "oklch(26% 0.002 246.3)",
+          "oklch(38% 0.003 246.3)",
+          "oklch(50% 0.003 246.3)",
+          "oklch(62% 0.003 246.3)",
+          "oklch(74% 0.003 246.3)",
+          "oklch(85% 0.001 246.3)",
+          "oklch(95% 0.000 246.3)"
+        ]
+      },
+      "ink-light": {
+        "role": "neutral",
+        "displayName": "Primary text (light)",
+        "canonical": "#16181d",
+        "tonalRamp": [
+          "oklch(15% 0.004 268.2)",
+          "oklch(26% 0.007 268.2)",
+          "oklch(38% 0.010 268.2)",
+          "oklch(50% 0.010 268.2)",
+          "oklch(62% 0.010 268.2)",
+          "oklch(74% 0.009 268.2)",
+          "oklch(85% 0.005 268.2)",
+          "oklch(95% 0.002 268.2)"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Primary text (dark)",
+        "canonical": "#ededea",
+        "tonalRamp": [
+          "oklch(15% 0.001 106.5)",
+          "oklch(26% 0.003 106.5)",
+          "oklch(38% 0.004 106.5)",
+          "oklch(50% 0.004 106.5)",
+          "oklch(62% 0.004 106.5)",
+          "oklch(74% 0.003 106.5)",
+          "oklch(85% 0.002 106.5)",
+          "oklch(95% 0.001 106.5)"
+        ]
+      },
+      "muted-light": {
+        "role": "neutral",
+        "displayName": "Supporting text (light)",
+        "canonical": "#5d6068",
+        "tonalRamp": [
+          "oklch(15% 0.005 269.4)",
+          "oklch(26% 0.009 269.4)",
+          "oklch(38% 0.013 269.4)",
+          "oklch(50% 0.013 269.4)",
+          "oklch(62% 0.013 269.4)",
+          "oklch(74% 0.012 269.4)",
+          "oklch(85% 0.007 269.4)",
+          "oklch(95% 0.002 269.4)"
+        ]
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Supporting text (dark)",
+        "canonical": "#9a9ca3",
+        "tonalRamp": [
+          "oklch(15% 0.004 273.3)",
+          "oklch(26% 0.007 273.3)",
+          "oklch(38% 0.010 273.3)",
+          "oklch(50% 0.010 273.3)",
+          "oklch(62% 0.010 273.3)",
+          "oklch(74% 0.009 273.3)",
+          "oklch(85% 0.005 273.3)",
+          "oklch(95% 0.002 273.3)"
+        ]
+      },
+      "line-light": {
+        "role": "neutral",
+        "displayName": "Hairline (light)",
+        "canonical": "#dcdcd7",
+        "tonalRamp": [
+          "oklch(15% 0.003 106.5)",
+          "oklch(26% 0.004 106.5)",
+          "oklch(38% 0.006 106.5)",
+          "oklch(50% 0.007 106.5)",
+          "oklch(62% 0.007 106.5)",
+          "oklch(74% 0.006 106.5)",
+          "oklch(85% 0.003 106.5)",
+          "oklch(95% 0.001 106.5)"
+        ]
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "#2b2d33",
+        "tonalRamp": [
+          "oklch(15% 0.004 271.0)",
+          "oklch(26% 0.007 271.0)",
+          "oklch(38% 0.011 271.0)",
+          "oklch(50% 0.011 271.0)",
+          "oklch(62% 0.011 271.0)",
+          "oklch(74% 0.010 271.0)",
+          "oklch(85% 0.006 271.0)",
+          "oklch(95% 0.002 271.0)"
+        ]
+      },
+      "line-strong-light": {
+        "role": "neutral",
+        "displayName": "Strong rule (light)",
+        "canonical": "#c4c4be",
+        "tonalRamp": [
+          "oklch(15% 0.003 106.6)",
+          "oklch(26% 0.005 106.6)",
+          "oklch(38% 0.008 106.6)",
+          "oklch(50% 0.008 106.6)",
+          "oklch(62% 0.008 106.6)",
+          "oklch(74% 0.007 106.6)",
+          "oklch(85% 0.004 106.6)",
+          "oklch(95% 0.001 106.6)"
+        ]
+      },
+      "line-strong-dark": {
+        "role": "neutral",
+        "displayName": "Strong rule (dark)",
+        "canonical": "#3a3d44",
+        "tonalRamp": [
+          "oklch(15% 0.005 267.2)",
+          "oklch(26% 0.008 267.2)",
+          "oklch(38% 0.012 267.2)",
+          "oklch(50% 0.013 267.2)",
+          "oklch(62% 0.013 267.2)",
+          "oklch(74% 0.011 267.2)",
+          "oklch(85% 0.006 267.2)",
+          "oklch(95% 0.002 267.2)"
+        ]
+      },
+      "signal-light": {
+        "role": "primary",
+        "displayName": "Decorative signal (light)",
+        "canonical": "#d9480f",
+        "tonalRamp": [
+          "oklch(15% 0.071 37.9)",
+          "oklch(26% 0.124 37.9)",
+          "oklch(38% 0.181 37.9)",
+          "oklch(50% 0.190 37.9)",
+          "oklch(62% 0.190 37.9)",
+          "oklch(74% 0.165 37.9)",
+          "oklch(85% 0.095 37.9)",
+          "oklch(95% 0.032 37.9)"
+        ]
+      },
+      "signal-dark": {
+        "role": "primary",
+        "displayName": "Decorative signal (dark)",
+        "canonical": "#ff7a3d",
+        "tonalRamp": [
+          "oklch(15% 0.067 43.2)",
+          "oklch(26% 0.116 43.2)",
+          "oklch(38% 0.169 43.2)",
+          "oklch(50% 0.178 43.2)",
+          "oklch(62% 0.178 43.2)",
+          "oklch(74% 0.154 43.2)",
+          "oklch(85% 0.089 43.2)",
+          "oklch(95% 0.030 43.2)"
+        ]
+      },
+      "accent-light": {
+        "role": "primary",
+        "displayName": "Interactive accent (light)",
+        "canonical": "#b53c0b",
+        "tonalRamp": [
+          "oklch(15% 0.062 38.3)",
+          "oklch(26% 0.107 38.3)",
+          "oklch(38% 0.157 38.3)",
+          "oklch(50% 0.165 38.3)",
+          "oklch(62% 0.165 38.3)",
+          "oklch(74% 0.143 38.3)",
+          "oklch(85% 0.083 38.3)",
+          "oklch(95% 0.028 38.3)"
+        ]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Interactive accent (dark)",
+        "canonical": "#ff7a3d",
+        "tonalRamp": [
+          "oklch(15% 0.067 43.2)",
+          "oklch(26% 0.116 43.2)",
+          "oklch(38% 0.169 43.2)",
+          "oklch(50% 0.178 43.2)",
+          "oklch(62% 0.178 43.2)",
+          "oklch(74% 0.154 43.2)",
+          "oklch(85% 0.089 43.2)",
+          "oklch(95% 0.030 43.2)"
+        ]
+      },
+      "on-accent-light": {
+        "role": "neutral",
+        "displayName": "Primary action text (light)",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(50% 0.000 0)",
+          "oklch(62% 0.000 0)",
+          "oklch(74% 0.000 0)",
+          "oklch(85% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "on-accent-dark": {
+        "role": "neutral",
+        "displayName": "Primary action text (dark)",
+        "canonical": "#121316",
+        "tonalRamp": [
+          "oklch(15% 0.002 271.1)",
+          "oklch(26% 0.004 271.1)",
+          "oklch(38% 0.006 271.1)",
+          "oklch(50% 0.006 271.1)",
+          "oklch(62% 0.006 271.1)",
+          "oklch(74% 0.005 271.1)",
+          "oklch(85% 0.003 271.1)",
+          "oklch(95% 0.001 271.1)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline"
+      },
+      "heading": {
+        "displayName": "Section heading",
+        "purpose": "H2 and desktop featured quote"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project, role and capability heading"
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Introductory supporting text"
+      },
+      "takeaway": {
+        "displayName": "Takeaway",
+        "purpose": "Project and role outcome"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text and details"
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Context and attribution"
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Action labels"
+      },
+      "eyebrow": {
+        "displayName": "Eyebrow",
+        "purpose": "Role metadata"
+      },
+      "chip": {
+        "displayName": "Chip",
+        "purpose": "Technical tags"
+      },
+      "contact": {
+        "displayName": "Contact",
+        "purpose": "Large email link"
+      }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "single-capability-column",
+        "value": "599px"
+      },
+      {
+        "name": "mobile-section-layout",
+        "value": "760px"
+      },
+      {
+        "name": "compact-header",
+        "value": "880px"
+      },
+      {
+        "name": "stacked-project-row",
+        "value": "960px"
+      },
+      {
+        "name": "two-capability-columns",
+        "value": "1023px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The accent-filled main action.",
+      "html": "<a class=\"ds-primary\" href=\"#work\">See my work</a>",
+      "css": ".ds-primary{font:600 15px/1 \"Hanken Grotesk Variable\",sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;border:1.5px solid transparent;border-radius:6px;padding:11px 16px;text-decoration:none;white-space:nowrap;background:var(--accent,#b53c0b);color:var(--on-accent,#fff)}.ds-primary:hover,.ds-primary:active{background:var(--ink,#16181d);color:var(--paper,#f3f3f1)}.ds-primary:focus-visible{outline:2px solid var(--accent,#b53c0b);outline-offset:4px}"
+    },
+    {
+      "name": "Outline action",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action or Contact link.",
+      "html": "<a class=\"ds-outline\" href=\"#contact\">Contact</a>",
+      "css": ".ds-outline{font:600 15px/1 \"Hanken Grotesk Variable\",sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;border:1.5px solid transparent;border-radius:6px;padding:11px 16px;text-decoration:none;white-space:nowrap;border-color:var(--ink,#16181d);color:var(--ink,#16181d)}.ds-outline:hover,.ds-outline:active,.ds-outline[aria-current]{background:var(--sunken,#eaeae6)}.ds-outline:focus-visible{outline:2px solid var(--accent,#b53c0b);outline-offset:4px}"
+    },
+    {
+      "name": "Theme toggle",
+      "kind": "button",
+      "description": "Icon action with a 44 px target and a destination label.",
+      "html": "<button type=\"button\" class=\"ds-toggle\" aria-label=\"Switch to dark theme\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.8 14.2A9 9 0 0 1 9.8 3.2a9 9 0 1 0 11 11Z\"/></svg></button>",
+      "css": ".ds-toggle{font:600 15px/1 \"Hanken Grotesk Variable\",sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;border:1.5px solid transparent;border-radius:6px;padding:11px 16px;text-decoration:none;white-space:nowrap;width:44px;padding:0;background:transparent;color:var(--muted,#5d6068);cursor:pointer}.ds-toggle svg{width:20px;height:20px;display:block}.ds-toggle:hover,.ds-toggle:active{color:var(--ink,#16181d);background:var(--sunken,#eaeae6)}.ds-toggle:focus-visible{outline:2px solid var(--accent,#b53c0b);outline-offset:4px}"
+    },
+    {
+      "name": "Section navigation",
+      "kind": "nav",
+      "description": "Horizontal anchors for profile sections, with an explicit current state.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Portfolio sections\"><a href=\"#work\" aria-current=\"location\">Work</a><a href=\"#experience\">Experience</a><a href=\"#recommendations\">Recommendations</a><a href=\"#capabilities\">Capabilities</a></nav>",
+      "css": ".ds-nav{display:flex;gap:clamp(12px,2vw,24px);overflow-x:auto;padding:5px;font:400 16px/1.65 \"Hanken Grotesk Variable\",sans-serif}.ds-nav a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted,#5d6068);text-decoration:none;white-space:nowrap}.ds-nav a:hover,.ds-nav a:active,.ds-nav a[aria-current]{color:var(--ink,#16181d)}.ds-nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--accent,#b53c0b);text-underline-offset:.35em}.ds-nav a:focus-visible{outline:2px solid var(--accent,#b53c0b);outline-offset:4px}@media(max-width:880px){.ds-nav{gap:clamp(12px,4vw,16px);padding:4px 5px;font-size:14px;line-height:1.55}}"
+    },
+    {
+      "name": "Stack chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Static neutral technology label.",
+      "html": "<span class=\"ds-chip\">Next.js</span>",
+      "css": ".ds-chip{display:inline-block;background:var(--sunken,#eaeae6);color:var(--ink,#16181d);border-radius:4px;padding:4px 8px;font:400 12px/1.5 \"JetBrains Mono Variable\",monospace}"
+    },
+    {
+      "name": "Project row",
+      "kind": "custom",
+      "description": "Rule-separated case evidence with a role marker.",
+      "html": "<article class=\"ds-project\"><div class=\"ds-project-lead\"><h3>Atheel KAFD Hotel, Riyadh</h3><p class=\"ds-context\">Adeera Hospitality, a PIF company · delivered through Include Agency</p><p class=\"ds-role\">Lead frontend developer</p></div><div class=\"ds-details\"><p class=\"ds-takeaway\">Led frontend delivery through the launch of Atheel KAFD in English and Arabic, including direct booking.</p><span class=\"ds-chip\">Next.js</span><a class=\"ds-evidence\" href=\"https://www.atheelkafd.com/\">Visit the live hotel site</a></div></article>",
+      "css": ".ds-project{display:grid;grid-template-columns:38% minmax(0,1fr);gap:48px;border-block-start:1px solid var(--line,#dcdcd7);padding-block:48px;font:400 16px/1.65 \"Hanken Grotesk Variable\",sans-serif;color:var(--ink,#16181d)}.ds-project h3{font:600 20px/1.3 \"Hanken Grotesk Variable\",sans-serif;letter-spacing:-.01em;margin:0;color:var(--ink,#16181d)}.ds-project p{margin:0}.ds-project-lead{display:grid;align-content:start;gap:8px}.ds-context{font:400 14px/1.55 \"Hanken Grotesk Variable\",sans-serif;color:var(--muted,#5d6068)}.ds-role{display:flex;align-items:flex-start;gap:12px;margin-block:8px;font:600 14px/1.55 \"Hanken Grotesk Variable\",sans-serif}.ds-role:before{content:\"\";flex:none;width:20px;height:2px;margin-top:11px;background:var(--signal,#d9480f)}.ds-details{display:grid;justify-items:start;gap:24px}.ds-takeaway{max-width:65ch;font:600 18px/1.5 \"Hanken Grotesk Variable\",sans-serif}.ds-chip{display:inline-block;background:var(--sunken,#eaeae6);color:var(--ink,#16181d);border-radius:4px;padding:4px 8px;font:400 12px/1.5 \"JetBrains Mono Variable\",monospace}.ds-evidence{color:var(--accent,#b53c0b);overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:.16em}.ds-evidence:focus-visible{outline:2px solid var(--accent,#b53c0b);outline-offset:4px}@media(max-width:960px){.ds-project{grid-template-columns:minmax(0,1fr);gap:24px}}@media(max-width:760px){.ds-project{padding-block:24px 32px}}"
+    },
+    {
+      "name": "Featured recommendation",
+      "kind": "custom",
+      "description": "An attributed quotation with the signal rule.",
+      "html": "<figure class=\"ds-quote\"><blockquote cite=\"https://ro.linkedin.com/in/izhavoronkin\"><p>Igor managed a front-end team of up to 12 developers and did a great job keeping everyone organized and aligned. He made sure each of us understood our responsibilities, priorities, and goals, which helped the team work effectively together.</p></blockquote><figcaption><strong>Yevhenii Slavin</strong><span>Frontend teammate at Provectus</span><a href=\"https://ro.linkedin.com/in/izhavoronkin\" aria-label=\"View Igor’s LinkedIn profile — source for Yevhenii Slavin’s recommendation\">View Igor’s LinkedIn profile</a></figcaption></figure>",
+      "css": ".ds-quote{margin:0;display:grid;gap:24px;max-width:896px;border-inline-start:3px solid var(--signal,#d9480f);padding-inline-start:36px;color:var(--ink,#16181d);font-family:\"Hanken Grotesk Variable\",sans-serif}.ds-quote blockquote,.ds-quote p{margin:0}.ds-quote p{font-size:30px;font-weight:700;letter-spacing:-.015em;line-height:1.2}.ds-quote figcaption{font-size:14px;line-height:1.55;display:grid;gap:4px}.ds-quote figcaption strong{font-weight:600}.ds-quote figcaption span{color:var(--muted,#5d6068)}.ds-quote figcaption a{color:var(--accent,#b53c0b);overflow-wrap:anywhere;text-underline-offset:.16em}.ds-quote a:focus-visible{outline:2px solid var(--accent,#b53c0b);outline-offset:4px}@media(max-width:760px){.ds-quote{padding-inline-start:20px}.ds-quote p{font-size:20px;line-height:1.3}}"
+    },
+    {
+      "name": "Capability group",
+      "kind": "custom",
+      "description": "A capability with proof and relevant tags.",
+      "html": "<div class=\"ds-capability\"><h3>Leadership</h3><p>Team growth, delivery planning and engineering standards.</p><ul class=\"ds-chips\" role=\"list\"><li>Hiring and mentoring</li><li>Estimates</li><li>Code review standards</li></ul><a href=\"#provectus\">See Provectus experience</a></div>",
+      "css": ".ds-capability{display:grid;align-content:start;gap:8px;font:400 14px/1.55 \"Hanken Grotesk Variable\",sans-serif;color:var(--muted,#5d6068)}.ds-capability h3{font:600 20px/1.3 \"Hanken Grotesk Variable\",sans-serif;letter-spacing:-.01em;margin:0;color:var(--ink,#16181d)}.ds-capability p{margin:0;text-wrap:balance}.ds-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}.ds-chips li{display:inline-block;background:var(--sunken,#eaeae6);color:var(--ink,#16181d);border-radius:4px;padding:4px 8px;font:400 12px/1.5 \"JetBrains Mono Variable\",monospace}.ds-capability a{justify-self:start;margin-top:4px;font-size:14px;color:var(--accent,#b53c0b);overflow-wrap:anywhere;text-underline-offset:.16em}.ds-capability a:focus-visible{outline:2px solid var(--accent,#b53c0b);outline-offset:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Editorial engineering portfolio",
+    "overview": "Quiet, precise and evidence-led. The hierarchy helps hiring teams scan the role, delivery outcomes and leadership experience. Large, confident type, warm paper, graphite ink and restrained orange accents establish the identity. The work itself carries the visual weight through readable text, ordered evidence and clear attribution.",
+    "keyCharacteristics": [
+      "An editorial page with generous whitespace, strong alignment and fine rules.",
+      "Orange reserved for priority actions, links and meaningful visual markers.",
+      "Humanist sans-serif for reading, monospace for technical metadata.",
+      "A consistent, accessible light/dark experience and a dark closing contact band."
+    ],
+    "rules": [],
+    "dos": [
+      "**Do** use the existing shared CSS roles, container, heading hierarchy, section rhythm and native link/button states on future pages.",
+      "**Do** design case studies around the problem, personal contribution, delivered scope, key decisions and supported outcomes. Keep project context and agency/client credit immediately visible.",
+      "**Do** use approved project screenshots, diagrams or other artifacts when they illuminate evidence. Keep captions, legible labels and responsive reading order. Treat visual case-study layouts as future work subject to review.",
+      "**Do** keep neutral chips, underlined evidence links and a clear main action. Make it easy to return to work, experience and contact.",
+      "**Do** compare local rendered changes at 390 and 1440 px and around the affected breakpoints, including 320 px. Check both themes, keyboard navigation and reduced motion. Follow the established [portfolio plan](docs/PORTFOLIO_PLAN.md) for broader verification and publication."
+    ],
+    "donts": [
+      "**Don't** introduce unrelated display fonts, new accent hues, pill-shaped cards, heavy shadows, gradient effects or decorative animations.",
+      "**Don't** apply signal orange to normal light-theme link text, turn stack labels into decorative badges, or duplicate primary CTAs.",
+      "**Don't** sacrifice legibility for exact Figma wrapping or reintroduce dense tablet columns.",
+      "**Don't** publish unsupported achievements, altered testimonials, private client material or unapproved assets. Use the factual and publication constraints in [PRODUCT.md](PRODUCT.md)."
+    ]
+  }
+}
