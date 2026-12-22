@@ -8,10 +8,11 @@ import {
   identity,
   intro,
   linkedIn,
-  projects,
   roles,
   sections,
 } from "./profile";
+import { Chips, Details, Testimonial } from "./profile-components";
+import SelectedWork from "./selected-work";
 import SiteHeader from "./site-header";
 
 const mailto = `mailto:${email}`;
@@ -40,53 +41,6 @@ function Section({
   );
 }
 
-function Chips({ items }: { items: string[] }) {
-  return (
-    <ul className="chips" role="list">
-      {items.map((item) => <li key={item}>{item}</li>)}
-    </ul>
-  );
-}
-
-function Details({ items }: { items: string[] }) {
-  return (
-    <ul className="details" role="list">
-      {items.map((item) => <li key={item}>{item}</li>)}
-    </ul>
-  );
-}
-
-function Testimonial({
-  name,
-  attribution,
-  text,
-  sourceUrl,
-  className,
-}: {
-  name: string;
-  attribution: string;
-  text: string;
-  sourceUrl?: string;
-  className: string;
-}) {
-  return (
-    <figure className={`testimonial ${className}`}>
-      <blockquote cite={sourceUrl}>
-        <p>{text}</p>
-      </blockquote>
-      <figcaption className="attribution">
-        <strong>{name}</strong>
-        <span>{attribution}</span>
-        {sourceUrl && (
-          <a className="accent-link" href={sourceUrl} aria-label={`View Igor’s LinkedIn profile — source for ${name}’s recommendation`}>
-            View Igor’s LinkedIn profile
-          </a>
-        )}
-      </figcaption>
-    </figure>
-  );
-}
-
 export default function Portfolio() {
   return (
     <>
@@ -96,16 +50,18 @@ export default function Portfolio() {
         <section id="top" className="hero" aria-labelledby="intro-title" tabIndex={-1}>
           <div className="container">
             <div className="hero-content">
-              <div>
+              <div className="hero-title">
                 <p className="eyebrow">{intro.role}</p>
                 <h1 id="intro-title">{intro.headline}</h1>
+              </div>
+              <div className="hero-context">
                 <p className="hero-lead">{intro.summary}</p>
+                <div className="hero-actions">
+                  <a className="button button-primary" href={`#${sections.work.id}`}>{intro.workLabel}</a>
+                  <a className="button button-outline" href={mailto}>{intro.emailLabel}</a>
+                </div>
+                <p className="availability">{availability}</p>
               </div>
-              <div className="hero-actions">
-                <a className="button button-primary" href={`#${sections.work.id}`}>{intro.workLabel}</a>
-                <a className="button button-outline" href={mailto}>{intro.emailLabel}</a>
-              </div>
-              <p className="availability">{availability}</p>
             </div>
           </div>
         </section>
@@ -115,24 +71,7 @@ export default function Portfolio() {
           title={sections.work.title}
           lead={sections.work.lead}
         >
-          <div className="project-list">
-            {projects.map(({ id, title, context, role, website, summary, details, stack, quote }) => (
-              <article className="project" id={id} key={id} aria-labelledby={`${id}-title`} tabIndex={-1}>
-                <div className="project-lead">
-                  <h3 id={`${id}-title`}>{title}</h3>
-                  <p className="project-context">{context}</p>
-                  <p className="project-role">{role}</p>
-                </div>
-                <div className="project-details">
-                  <p className="project-summary">{summary}</p>
-                  <Details items={details} />
-                  <Chips items={stack} />
-                  {website && <a className="accent-link project-website" href={website.href}>{website.label}</a>}
-                </div>
-                {quote && <Testimonial {...quote} className="project-quote" />}
-              </article>
-            ))}
-          </div>
+          <SelectedWork />
         </Section>
 
         <Section id={sections.experience.id} title={sections.experience.title}>

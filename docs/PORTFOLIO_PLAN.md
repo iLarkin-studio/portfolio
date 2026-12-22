@@ -163,9 +163,25 @@ The technical re-audit scored 18/20 (Excellent), compared with 15/20. The indepe
 
 The first Git-triggered branch preview completed its build and returned a 404 for the homepage. The project framework preset was unset. The PR pins the Next.js framework in `vercel.json` using the [documented project configuration](https://vercel.com/docs/project-configuration/vercel-json#framework). The existing Git deployment exclusions are retained.
 
-### Optional follow-up
+### Selected work visual refinement
 
-An Atheel architecture diagram would make the shared Next.js codebase, brand overrides and dedicated Azure DevOps pipelines easier to understand. It can be designed as one compact, responsive illustration from documented facts after the core case hierarchy is reviewed. Treat it as a separate proposed enhancement within the deferred visual case-study work until its content and publication clearance are agreed.
+The refined evidence-led prototype (option B) was approved December 22, 2026. The implementation uses the existing portfolio typography, theme tokens and section rhythm.
+
+1. Balance the desktop introduction with the headline on the left and the summary, actions and availability on the right. Stack the content at narrower widths.
+2. Feature Atheel KAFD in a full-width case with a branching multi-brand build diagram, an illustrative English and Arabic layout schematic, direct-booking evidence and personal contributions. Keep the 28 CMS block types and approximate shared-component count tied to facts P2, P11, P21 and P22. The repeatable branch is illustrative.
+3. Give Kerzner and the Optimizely accelerator separate evidence-led presentations with their verified scale, respective contributions and source links. Pair them on desktop and stack them through 960 px.
+4. Use native smooth anchor navigation, once-only viewport reveals, directional connector animation and count-up metrics. Server-render the final evidence values, load GSAP after initial rendering, respect reduced motion, reserve metric widths and revert each scoped animation context after completion or interruption.
+5. Check the production build at desktop and mobile sizes in both themes, verify keyboard navigation and accessibility, and compare browser performance with the pre-change production build. Exercise repeated scrolling, interrupted animations, reduced motion and tab visibility.
+
+The existing publication and release approval gates apply to the new schematic and case layout.
+
+**Local verification, December 22, 2026.** The production build and typecheck passed. Browser checks at 320, 390, 600, 760, 761, 768, 880, 881, 960, 961, 1024, 1100 and 1440 px in both themes found no page overflow. Four axe-core WCAG scans at 390 and 1440 px reported zero violations. Keyboard skip and Work navigation, mobile section navigation, rapid anchor changes, theme persistence and direct project deep links passed. The six normal and reduced-motion capture sequences were independently reviewed, corrected for connector order and text readability, and approved within the desktop visual review scope.
+
+Animation lifecycle inspection confirmed that all animation objects, observed targets, scheduled counter frames and motion-specific event listeners were released after completion. Interruption, reduced-motion changes and a simulated hidden-tab event settled the affected motion. Sixteen repeated scrolling cycles preserved the browser's document, DOM node and listener counts. The post-GC JavaScript heap increased by approximately 107 KiB over those cycles, with no accumulation of animation resources. The mobile Chromium stress run (4× CPU throttling) sampled 691 frames with a 17 ms 95th-percentile frame interval, no frame interval above 34 ms, no animation-time layout shift and no animation-time long task.
+
+Three local mobile production runs (4× CPU throttling, simulated 1.6 Mbps download and 40 ms latency) measured median LCP of 644 ms before the change and 824 ms after it. Maximum CLS was approximately 0.0011 after the change. Script transfer size increased by approximately 1.2 KiB, with the same resource count and no additional animation dependency. The general scrolling comparison retained a 17 ms 95th-percentile frame interval in both builds, with one 50 ms interval in the implemented runs. These are local synthetic results. Physical-device usability and public field performance remain launch checks.
+
+**GSAP refactor, December 22, 2026.** GSAP 3.15.1 replaces the Web Animations API and custom counter animation loop. The library loads after the initial render and is skipped for reduced motion. A scoped GSAP context owns each visible group of tweens and is reverted on completion, offscreen interruption, hidden-tab handling, reduced-motion changes and unmount. Viewport visibility continues to use the one-shot observer, and smooth anchor navigation uses CSS. The production build and typecheck passed. Browser captures confirmed the existing directional connector sequence and the final values of all six counters in normal and reduced-motion modes. Lifecycle inspection confirmed zero observed targets, inline animation transforms, motion listeners and scheduled frames after GSAP became idle. The 4× CPU-throttled mobile stress run recorded a 17 ms 95th-percentile frame interval, no animation-time layout shifts or long tasks, and one 50 ms frame among 689 samples. DOM and listener counts stayed constant over eight repeated scroll cycles. A separate throttled load sample measured a 27.7 kB deferred GSAP script transfer (135.0 kB of initial scripts), with the GSAP chunk requested after LCP. Reduced-motion mode requested only the initial scripts.
 
 ## Launch checks
 
@@ -194,5 +210,6 @@ An Atheel architecture diagram would make the shared Next.js codebase, brand ove
 | 2026-12-21 | Keep the theme toggle, align mobile quote styles and tab order, and wait for confirmation of the Privacy notice URL. | Quote styles and tab order verified in a local production build. Privacy notice URL pending. |
 | 2026-12-21 | Deploy and test the mobile fixes in Vercel Preview. | Deployment `dpl_5X8xgcRu8aypRLJVyn4oczyLdrFA` ready. Hosted quote, keyboard and theme checks passed. |
 | 2026-12-22 | Approve the three-step refinement plan covering accessibility, hiring evidence and visual polish as a single PR. | Implemented and locally verified for PR review. The optional Atheel schematic remains a follow-up. |
+| 2026-12-22 | Approve the refined evidence-led Selected Work concept, balanced desktop introduction and purposeful one-time motion. | Implemented and locally verified for review. |
 
 *Portfolio Strategy and Content Plan*, v1.0, December 21, 2026, is the source for positioning, launch criteria and follow-on ideas. When a change is agreed, update the affected section and add a dated decision with its effect on scope. When a milestone is complete, check it off and record the date and supporting evidence here.

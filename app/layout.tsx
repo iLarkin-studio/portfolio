@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import "@fontsource-variable/hanken-grotesk";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
+import "./selected-work.css";
 import { identity, intro } from "./profile";
 
 export const metadata: Metadata = {
