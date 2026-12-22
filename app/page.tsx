@@ -4,14 +4,14 @@ import {
   background,
   approach,
   email,
-  featuredRecommendation,
+  recommendations,
   identity,
   intro,
   linkedIn,
   roles,
   sections,
 } from "./profile";
-import { Details, Testimonial } from "./profile-components";
+import { Testimonial } from "./profile-components";
 import SelectedWork from "./selected-work";
 import SiteHeader from "./site-header";
 import HeroExperience from "./hero-experience";
@@ -86,7 +86,7 @@ export default function Portfolio() {
 
         <Section id={sections.experience.id} title={sections.experience.title}>
           <ol className="roles" role="list">
-            {roles.map(({ id, title, period, company, summary, highlight, details }) => (
+            {roles.map(({ id, title, period, company, summary }) => (
               <li className="role" id={id} key={period} tabIndex={id ? -1 : undefined}>
                 <p className="role-period">{period}</p>
                 <div className="role-description">
@@ -94,9 +94,7 @@ export default function Portfolio() {
                     <h3>{title}</h3>
                     <p className="role-company">{company}</p>
                   </div>
-                  {highlight && <p className="role-highlight">{highlight}</p>}
                   <p>{summary}</p>
-                  {details && <Details items={details} />}
                 </div>
               </li>
             ))}
@@ -114,19 +112,33 @@ export default function Portfolio() {
         </Section>
 
         <Section id={sections.recommendations.id} title={sections.recommendations.title}>
-          <Testimonial {...featuredRecommendation} className="featured-quote" />
+          <div className="recommendation-grid">
+            {recommendations.map((recommendation) => (
+              <Testimonial key={recommendation.name} {...recommendation} className="recommendation-quote" />
+            ))}
+          </div>
         </Section>
 
         <Section id={sections.exploring.id} title={sections.exploring.title}>
-          <div className="approach-grid exploration-grid">
+          <div className="exploration-grid">
             <div className="approach-item">
               <h3>AI-assisted engineering</h3>
-              <p>Exploring agent workflows and practical ways to integrate coding agents into development.</p>
+              <p>I use coding agents in small, verifiable tasks and review the results against architectural, design and delivery decisions. I’m exploring how to make those workflows easier to inspect and repeat.</p>
             </div>
-            <div className="approach-item">
-              <h3>Job Radar</h3>
-              <p>Building a personal project for job discovery, deduplication and analysis of opportunities.</p>
-            </div>
+            <article className="radar-showcase">
+              <div className="approach-item">
+                <h3>Job Radar</h3>
+                <p>A private, independently developed dashboard for discovering, deduplicating and tracking job opportunities. Deterministic analysis is implemented; AI-powered analysis is a future exploration.</p>
+              </div>
+              <figure className="radar-example">
+                <figcaption>Example opportunities · synthetic data</figcaption>
+                <ul role="list">
+                  <li><span>Frontend Platform Engineer</span><small>Discovered</small></li>
+                  <li><span>Senior React Engineer</span><small>Reviewed</small></li>
+                </ul>
+                <p>Illustrative records from the discovery and review workflow.</p>
+              </figure>
+            </article>
           </div>
         </Section>
 
@@ -134,8 +146,8 @@ export default function Portfolio() {
           <div className="container contact-body">
             <div className="section-heading">
               <h2 id="contact-title">{sections.contact.title}</h2>
-              <p>{availability}</p>
               <p>{sections.contact.lead}</p>
+              <p>{availability}</p>
             </div>
             <div className="contact-links">
               <a className="contact-email" href={mailto}>{email}</a>

@@ -1,0 +1,20 @@
+# Portfolio redesign — Round 7 review
+
+## Personal story and conversion
+
+- The career journey retains all five frontend employers, progression, automotive and digital-advertising experience, education and languages. The two most recent entries summarize architecture, production delivery, team growth and incremental modernization. The detailed project narratives remain accessible from Selected work.
+- The recommendations section presents two previously verified public LinkedIn excerpts. The existing Yevhenii Slavin and Oliver Stutz texts, names, attribution and sources are reused without new quotation content. The original source and republication checks for Rune Alblas and Kamil Kleszczewski remain open. No unverified excerpt was added. The four selected recommendations still require public website republication clearance.
+- Currently exploring describes the established practice of small, verifiable agent-led tasks and human review. Job Radar is independently developed, private and has a working discovery, deduplication and persistence dashboard. Deterministic analysis is implemented; AI-powered analysis remains exploratory. The two displayed opportunities are fictional examples explicitly labeled synthetic data. No actual records, application data, dashboard images or private URLs are embedded.
+- The closing section explicitly describes Senior and Staff Frontend Engineer opportunities, platform engineering and technical leadership as targets. Availability and the existing direct email and LinkedIn paths remain visible.
+
+## Evidence and publication boundaries
+
+F4, F5, F6, F7, F8, F11, F12, F13, F14, P1 and P2 support the career timeline and recent employer summaries. P26 supports the AI-assisted engineering practice. F1 and F2 support the availability and target positioning. The approved redesign plan establishes the Job Radar showcase scope and the project's development roadmap confirms Stage A deterministic implementation and deployment on 21 December 2026, with owner acceptance checks still outstanding. The public-facing examples are illustrative, generic and contain no actual opportunity information. The two existing excerpts were previously matched to published LinkedIn recommendations as documented in the V1 portfolio review. This round adds no private recommendation content, contact information or confidential client identity to the public repository. Existing contact links remain under the approved redesign plan; actual delivery is a release check.
+
+## Rendered review
+
+Actual before/after Chromium captures and results at 1440, 820, 390 and 320 px are stored in the Round 7 visualization directory `C:/Users/zhavo/.codex/visualizations/2026/12/22/01a29eea-ed25-7882-bf5c-7e8d12e45d67/`. `capture-round7.cjs` produced the before and after results and section screenshots. The career section reduced from 1444/1840/2092/2409 px to 1084/1189/1504/1715 px respectively. All four viewport checks returned HTTP 200, with zero horizontal overflow or uncaught errors and successful Recommendations and Contact anchor navigation.
+
+The independent actual Chromium reviewer scored Round 7 **9.5/10** across career positioning, recommendations, current-work authenticity, contact paths and responsive design. All four sizes returned 200, with zero horizontal overflow, missing anchor targets, console errors or uncaught errors. The review confirmed five concise timeline entries, balanced attributed quotes, synthetic exhibit boundaries and the correct mailto and LinkedIn links. At 320 px one synthetic status wraps while the other remains inline; both remain readable. The reviewer found no material defect. Independent evidence is stored alongside the parent capture (`independent-round7-results.json`, `independent-round7.cjs` and section screenshots).
+
+Typecheck and production build passed. Automated requests to the two LinkedIn URLs returned 999, so signed-in verification of the full recommendation sources and republication consent remain outstanding. Actual email delivery, public project permissions and production release approval remain separate release checks.

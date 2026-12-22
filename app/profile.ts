@@ -16,8 +16,8 @@ export const sections = {
   contact: {
     id: "contact",
     label: "Contact",
-    title: "Hiring for a frontend platform or leadership role?",
-    lead: "Enterprise platform project enquiries are also welcome.",
+    title: "Let’s talk about your frontend team.",
+    lead: "I’m open to hands-on Senior or Staff Frontend Engineer opportunities, frontend platform engineering and technical leadership roles.",
   },
 } as const;
 
@@ -219,7 +219,7 @@ export const roles = [
     title: "Lead Frontend Engineer (Headless CMS)",
     company: "Include Agency · Bucharest, Romania (remote)",
     summary:
-      "Enterprise headless CMS platforms for luxury hospitality in MENA, delivered for Kerzner International and Adeera Hospitality.",
+      "Led frontend architecture and delivery for enterprise hospitality platforms, including Adeera and Kerzner.",
     details: [
       "Led frontend delivery, including architecture, estimates, review standards and hiring interviews",
       "Wrote the architecture section and frontend estimates for RFP/RFI responses",
@@ -233,7 +233,7 @@ export const roles = [
     company: "Provectus · Odesa, Ukraine",
     highlight: "Grew the frontend team from 3 to 12 engineers across three feature teams.",
     summary:
-      "Promoted from Senior JavaScript Developer to Technical Team Lead in April 2018. Led frontend for six years on a US-based B2B financial SaaS platform.",
+      "Promoted from Senior JavaScript Developer in April 2018. Led six years of frontend work on a B2B financial SaaS platform, growing the team from 3 to 12 engineers and modernizing the platform incrementally.",
     details: [
       "Moved the legacy frontend to Vue 2 and then Vue 3, one module at a time",
       "Generated API types from OpenAPI so breaking contract changes failed the build",
@@ -276,6 +276,8 @@ export const featuredRecommendation = {
   text: "Igor managed a front-end team of up to 12 developers and did a great job keeping everyone organized and aligned. He made sure each of us understood our responsibilities, priorities, and goals, which helped the team work effectively together.",
   sourceUrl: recommendationSource,
 };
+
+export const recommendations = [featuredRecommendation, projects.kerzner.quote];
 
 export const capabilities = [
   {
