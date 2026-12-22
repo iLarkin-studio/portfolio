@@ -3,15 +3,16 @@ export const identity = {
 };
 
 export const sections = {
+  approach: { id: "approach", label: "Approach", title: "My approach" },
   work: {
     id: "work",
     label: "Work",
     title: "Selected work",
-    lead: "Enterprise CMS projects I worked on through Include Agency.",
+    lead: "Selected projects from my frontend engineering work.",
   },
-  experience: { id: "experience", label: "Experience", title: "Experience" },
+  experience: { id: "experience", label: "Experience", title: "Career journey" },
   recommendations: { id: "recommendations", label: "Recommendations", title: "Recommendations" },
-  capabilities: { id: "capabilities", label: "Capabilities", title: "What I bring" },
+  exploring: { id: "exploring", label: "Currently exploring", title: "Currently exploring" },
   contact: {
     id: "contact",
     label: "Contact",
@@ -28,11 +29,11 @@ export const availability =
 
 export const intro = {
   role: "Lead Frontend Engineer",
-  headline: "Frontend lead for enterprise headless CMS",
+  headline: "I lead frontend engineering from architecture to production.",
   summary:
-    "I led frontend architecture for Adeera’s multi-brand Next.js platform and frontend support across 15+ Kerzner sites. At Provectus, I grew a frontend team from 3 to 12 engineers.",
-  emailLabel: "Email me",
-  workLabel: "See my work",
+    "I build scalable frontend platforms, bring product, design and engineering teams together, and help developers grow.",
+  emailLabel: "Get in touch",
+  workLabel: "Explore my work",
 };
 
 export type Metric = {
@@ -311,4 +312,10 @@ export const capabilities = [
     proof: "A Codex workflow I built reduced typical bid preparation time from about two weeks to about four days, depending on bid size.",
     stack: ["Claude Code", "Codex", "Agent rules for teams"],
   },
+];
+
+export const approach = [
+  { title: "Architecture", description: "I build maintainable frontend platforms and component systems that support complex products, multiple brands and languages." },
+  { title: "Cross-functional delivery", description: "I work with product, design and engineering teams to turn requirements into practical technical decisions and deliver through production." },
+  { title: "Engineering leadership", description: "I help developers grow through mentoring, shared engineering standards and hands-on collaboration." },
 ];
