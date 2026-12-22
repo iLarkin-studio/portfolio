@@ -8,8 +8,7 @@ import { identity, intro } from "./profile";
 
 export const metadata: Metadata = {
   title: `${identity.name} | ${intro.role}`,
-  description:
-    "Frontend lead for enterprise headless CMS. Igor Zhavoronkin builds multi-brand Next.js platforms and leads frontend teams.",
+  description: intro.summary,
 };
 
 const restoreTheme = `

@@ -3,15 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { identity, sections } from "./profile";
 
-const { contact, ...contentSections } = sections;
-const navigation = Object.values(contentSections);
+const { approach, work, recommendations, contact } = sections;
+const navigation = [approach, work, recommendations, contact];
 
 function toggleTheme() {
   const root = document.documentElement;
-  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
-  const theme = (root.dataset.theme ?? systemTheme) === "dark" ? "light" : "dark";
+  const theme = (root.dataset.theme ?? "light") === "dark" ? "light" : "dark";
   root.dataset.theme = theme;
 
   try {
@@ -31,7 +28,7 @@ export default function SiteHeader() {
     const headerElement = header.current;
     if (!headerElement) return;
 
-    const targets = Object.values(sections)
+    const targets = navigation
       .map(({ id }) => document.getElementById(id))
       .filter((target) => target !== null);
 
@@ -94,13 +91,6 @@ export default function SiteHeader() {
         </a>
         <div className="section-links section-links-desktop">{sectionLinks}</div>
         <div className="header-actions">
-          <a
-            className="button button-outline"
-            href={`#${contact.id}`}
-            aria-current={active === contact.id ? "location" : undefined}
-          >
-            {contact.label}
-          </a>
           <button className="theme-toggle" type="button" onClick={toggleTheme}>
             <span className="dark-action">
               <span className="sr-only">Switch to dark theme</span>
