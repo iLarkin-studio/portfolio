@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import SiteHeader from "../../site-header";
 import { workCases } from "../../work-cases";
 import { projects } from "../../profile";
+import { pageMetadata } from "../../seo";
+import StructuredData from "../../structured-data";
 
 function Architecture() {
   const { shared, branches, caption } = projects.atheel.architecture;
@@ -99,6 +102,12 @@ export function generateStaticParams() {
   return workCases.map(({ slug }) => ({ slug }));
 }
 
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  if (!workCases.some((item) => item.slug === slug)) notFound();
+  return pageMetadata(`/work/${slug}`);
+}
+
 export default async function CasePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = workCases.find((item) => item.slug === slug);
@@ -107,6 +116,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
+      <StructuredData path={`/work/${slug}`} />
       <SiteHeader casePage />
       <main id="main-content" className="container case-page" tabIndex={-1}>
         <Link className="case-link" href="/#work">← Back to selected work</Link>

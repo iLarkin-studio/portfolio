@@ -3,16 +3,16 @@ import Link from "next/link";
 import SiteHeader from "../site-header";
 import { email } from "../profile";
 import ThemePreference from "./theme-preference";
+import { pageMetadata } from "../seo";
+import StructuredData from "../structured-data";
 
-export const metadata: Metadata = {
-  title: "Privacy & cookie preferences | Igor Zhavoronkin",
-  description: "How this portfolio uses browser storage, handles visits and contact, and lets you clear your theme preference.",
-};
+export const metadata: Metadata = pageMetadata("/privacy");
 
 export default function PrivacyPage() {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
+      <StructuredData path="/privacy" />
       <SiteHeader casePage />
       <main id="main-content" className="container case-page privacy-page" tabIndex={-1}>
         <Link className="case-link" href="/">← Back to portfolio</Link>

@@ -4,12 +4,12 @@ import "@fontsource-variable/hanken-grotesk";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import "./selected-work.css";
-import { identity, intro } from "./profile";
+import { origin, pageMetadata } from "./seo";
 import SiteFooter from "./site-footer";
 
 export const metadata: Metadata = {
-  title: `${identity.name} | ${intro.role}`,
-  description: intro.summary,
+  ...pageMetadata("/"),
+  ...(origin ? { metadataBase: new URL(origin) } : process.env.VERCEL_URL ? { metadataBase: new URL(`https://${process.env.VERCEL_URL}`) } : {}),
 };
 
 const restoreTheme = `
