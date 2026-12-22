@@ -14,6 +14,7 @@ import {
 import { Details, Testimonial } from "./profile-components";
 import SelectedWork from "./selected-work";
 import SiteHeader from "./site-header";
+import HeroExperience from "./hero-experience";
 
 const mailto = `mailto:${email}`;
 
@@ -48,22 +49,20 @@ export default function Portfolio() {
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
         <section id="top" className="hero" aria-labelledby="intro-title" tabIndex={-1}>
-          <div className="container">
-            <div className="hero-content">
-              <div className="hero-title">
-                <p className="intro-line"><strong>Hi, I’m Igor.</strong> {intro.role} based in Bucharest.</p>
-                <h1 id="intro-title">{intro.headline}</h1>
-              </div>
-              <div className="hero-context">
-                <p className="hero-lead">{intro.summary}</p>
-                <div className="hero-actions">
-                  <a className="button button-primary" href={`#${sections.work.id}`}>{intro.workLabel}</a>
-                  <a className="button button-text" href="#contact">{intro.emailLabel}</a>
-                </div>
-                <p className="availability">{availability}</p>
-              </div>
+          <HeroExperience>
+            <div className="hero-title">
+              <p className="intro-line"><strong>Hi, I’m Igor.</strong> {intro.role} based in Bucharest.</p>
+              <h1 id="intro-title">{intro.headline}</h1>
             </div>
-          </div>
+            <div className="hero-context">
+              <p className="hero-lead">{intro.summary}</p>
+              <div className="hero-actions">
+                <a className="button button-primary" href={`#${sections.work.id}`}>{intro.workLabel}</a>
+                <a className="button button-text" href="#contact">{intro.emailLabel}</a>
+              </div>
+              <p className="availability">{availability}</p>
+            </div>
+          </HeroExperience>
         </section>
 
         <Section id={sections.approach.id} title={sections.approach.title}>
