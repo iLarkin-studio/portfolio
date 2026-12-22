@@ -14,6 +14,7 @@ import { Testimonial } from "./profile-components";
 import SelectedWork from "./selected-work";
 import SiteHeader from "./site-header";
 import HeroExperience from "./hero-experience";
+import StructuredData from "./structured-data";
 
 const mailto = `mailto:${email}`;
 
@@ -45,6 +46,7 @@ export default function Portfolio() {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
+      <StructuredData path="/" />
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
         <section id="top" className="hero" aria-labelledby="intro-title" tabIndex={-1}>
