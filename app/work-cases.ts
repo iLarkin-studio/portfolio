@@ -10,7 +10,7 @@ type WorkCase = {
   summary: string;
   evidence: string;
   image?: CaseImage;
-  sections: { title: string; text: string; detail?: string; exhibit?: "architecture" }[];
+  sections: { title: string; text: string; detail?: string; exhibit?: "architecture" | "team" | "migration" }[];
 };
 
 export const workCases: WorkCase[] = [
@@ -46,11 +46,13 @@ export const workCases: WorkCase[] = [
     summary: "Grew a frontend team from 3 to 12 engineers and led incremental modernization from a legacy frontend to Vue while supporting ongoing product delivery.",
     evidence: "3 → 12 engineers · 3 feature teams",
     sections: [
-      { title: "Context and role", text: "I joined as a Senior JavaScript Developer in 2017 and was promoted to Technical Team Lead in April 2018. I led frontend delivery for six years on a US-based B2B financial SaaS platform." },
-      { title: "Challenge and decisions", text: "The product needed to modernize while continuing to ship features. A micro-frontend architecture let legacy and Vue modules coexist, enabling a gradual migration to Vue 2 and Vue 3." },
-      { title: "My contributions", text: "I designed the hiring process, interviewed over 40 candidates and developed engineers into sub-team leads. I coordinated planning with product managers and backend teams, established code-review standards and introduced OpenAPI-generated contracts that failed the build on breaking changes." },
-      { title: "Evidence and outcomes", text: "The team grew from 3 to 12 engineers across three feature teams. Four modules and an embedded online store were migrated and stabilized over about a year." },
-      { title: "Lessons", text: "Incremental architecture changes and shared engineering practices can give an expanding team a path to deliver and modernize in parallel." },
+      { title: "Six years of technical leadership", text: "I joined Provectus as a Senior JavaScript Developer in July 2017 and was promoted to Technical Team Lead in April 2018. Until April 2024, I led frontend delivery for a US-based B2B financial SaaS platform, with product, backend and frontend teams distributed across the US and Europe.", detail: "The challenge was to grow the frontend team while modernizing a legacy platform and continuing feature delivery." },
+      { title: "Growing engineers into leaders", text: "I designed the hiring process, conducted more than 40 interviews and hired about 10 engineers. As the team grew from 3 to 12 across three Scrum feature teams, I developed engineers into sub-team leads and established clear module ownership.", detail: "I used one-to-ones, a skills matrix, individual development plans and 360-degree reviews. New developers had onboarding plans and a buddy, and weekly team syncs included technical talks to share knowledge.", exhibit: "team" },
+      { title: "Modernization alongside feature delivery", text: "I led the incremental migration of the platform from a legacy frontend to Vue 2 and Vue 3. A micro-frontend architecture using dependency injection allowed legacy and Vue modules to run side by side during the transition.", detail: "We migrated module by module, completing and stabilizing four modules and an embedded online store over about a year, with pauses for ongoing work.", exhibit: "migration" },
+      { title: "Planning across product and engineering", text: "I owned frontend estimates, planning and work breakdown with up to three product managers. We used past sprint velocity to flag risks early and agreed priorities when roadmap scope exceeded capacity. Larger features were split into sprint-sized increments.", detail: "I agreed API contracts with backend engineers during planning. We generated TypeScript types from the REST/OpenAPI specification and made breaking contract changes fail the build." },
+      { title: "Consistent engineering practices", text: "I introduced common review rules, developer checklists, PR templates with validation steps, Conventional Commits enforced by hooks, branch protection and required GitHub Actions checks. The team documented architecture decisions in Confluence and wrote unit and end-to-end tests in Jest.", detail: "With a separate Scrum manager, I participated in sprint planning, ran team ceremonies and introduced a Definition of Done and recurring technical-debt allocation." },
+      { title: "Evidence and outcomes", text: "The frontend team grew to 12 across three feature teams, with engineers progressing into leadership roles and only three departures over the six-year period. The migration of four modules and an embedded online store was completed and stabilized, and most sprints closed as committed." },
+      { title: "What I took from the project", text: "Shared standards and clear ownership matter as much as technical migration boundaries when a team grows. Breaking changes into manageable increments and agreeing contracts early can help a team modernize while delivering product work." },
     ],
   },
   {
