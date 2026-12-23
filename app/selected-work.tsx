@@ -12,6 +12,7 @@ export default function SelectedWork() {
             <p className="case-role">{project.role} · {project.context}</p>
             <p>{project.summary}</p>
             <p className="case-evidence">{project.evidence}</p>
+            {project.status && <p className="case-role">{project.status}</p>}
             <Link className="case-link" href={`/work/${project.slug}`} aria-label={`Read case study: ${project.title}`}>Read case study</Link>
           </div>
           {project.image ? (

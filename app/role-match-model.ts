@@ -7,21 +7,21 @@ export const MAX_FILE = 5 * 1024 * 1024;
 const topics = [
   { label: "Next.js", terms: /\bnext(?:\.js|js)\b/i, slug: "adeera", section: 2 },
   { label: "React", terms: /\breact(?:\.js|js)?\b/i, slug: "optimizely-accelerator", section: 1 },
-  { label: "Vue", terms: /\bvue(?:\.js|js)?\b/i, slug: "provectus", section: 2 },
-  { label: "TypeScript", terms: /\btypescript\b/i, slug: "provectus", section: 3 },
-  { label: "Micro-frontends", terms: /\bmicro[ -]?frontends?\b/i, slug: "provectus", section: 2 },
+  { label: "Vue", terms: /\bvue(?:\.js|js)?\b/i, slug: "provectus", section: 1 },
+  { label: "TypeScript", terms: /\btypescript\b/i, slug: "provectus", section: 2 },
+  { label: "Micro-frontends", terms: /\bmicro[ -]?frontends?\b/i, slug: "provectus", section: 1 },
   { label: "Component libraries and design systems", terms: /\b(?:component librar(?:y|ies)|design systems?|design tokens?)\b/i, slug: "adeera", section: 1 },
   { label: "CMS", terms: /\b(?:headless cms|content model(?:ing|ling)?|optimizely)\b/i, slug: "adeera", section: 1 },
   { label: "Sitecore / Contentstack", terms: /\b(?:sitecore|contentstack)\b/i, slug: "kerzner", section: 1 },
   { label: "GraphQL", terms: /\bgraphql\b/i, slug: "optimizely-accelerator", section: 1 },
-  { label: "API contracts", terms: /\b(?:openapi|rest api|api contracts?)\b/i, slug: "provectus", section: 3 },
+  { label: "API contracts", terms: /\b(?:openapi|rest api|api contracts?)\b/i, slug: "provectus", section: 2 },
   { label: "Accessibility", terms: /\b(?:accessibility|wcag|a11y)\b/i, slug: "kerzner", section: 2 },
   { label: "Localization", terms: /\b(?:locali[sz]ation|multilingual|rtl|internationali[sz]ation|i18n)\b/i, slug: "adeera", section: 3 },
   { label: "Performance", terms: /\b(?:web performance|frontend performance|lighthouse|core web vitals)\b/i, slug: "adeera", section: 4 },
   { label: "Storybook and Vitest", terms: /\b(?:storybook|vitest)\b/i, slug: "optimizely-accelerator", section: 2 },
   { label: "CI and engineering standards", terms: /\b(?:ci(?:\/cd)?|github actions|code reviews?|jest)\b/i, slug: "provectus", section: 4 },
-  { label: "Mentoring and hiring", terms: /\b(?:mentor(?:ing|ship)?|hiring|team lead(?:ership)?|coaching)\b/i, slug: "provectus", section: 1 },
-  { label: "Product and delivery planning", terms: /\b(?:estimat(?:es|ion|ing)|product managers?|delivery planning)\b/i, slug: "provectus", section: 3 },
+  { label: "Mentoring and hiring", terms: /\b(?:mentor(?:ing|ship)?|hiring|team lead(?:ership)?|coaching)\b/i, slug: "provectus", section: 3 },
+  { label: "Product and delivery planning", terms: /\b(?:estimat(?:es|ion|ing)|product managers?|delivery planning)\b/i, slug: "provectus", section: 2 },
 ] as const;
 
 type Priority = "Required" | "Preferred" | "Unspecified";

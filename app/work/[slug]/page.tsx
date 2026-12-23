@@ -126,6 +126,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
             <p className="case-role">{project.role} · {project.context}</p>
             <p className="case-page-summary">{project.summary}</p>
             <p className="case-evidence">{project.evidence}</p>
+            {project.status && <p className="case-role">{project.status}</p>}
           </header>
           {project.slug === "adeera" ? <LanguageExhibit /> : project.image && (
             <figure className="case-page-image">

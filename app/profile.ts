@@ -3,21 +3,27 @@ export const identity = {
 };
 
 export const sections = {
-  approach: { id: "approach", label: "Approach", title: "My approach" },
+  approach: {
+    id: "approach",
+    label: "Approach",
+    title: "Where I add value",
+    lead: "I’m a Lead Frontend Engineer with 10+ years building web platforms and the teams behind them. My hands-on experience spans React, Next.js and TypeScript, multi-brand frontend architecture, B2B SaaS modernization and engineering leadership.",
+  },
   work: {
     id: "work",
     label: "Work",
     title: "Selected work",
-    lead: "Selected projects from my frontend engineering work.",
+    lead: "How I’ve helped teams launch products, modernize platforms and improve engineering delivery.",
   },
   experience: { id: "experience", label: "Experience", title: "Career journey" },
-  recommendations: { id: "recommendations", label: "Recommendations", title: "Recommendations" },
-  exploring: { id: "exploring", label: "Currently exploring", title: "Currently exploring" },
+  recommendations: { id: "recommendations", label: "Recommendations", title: "What colleagues and product leaders say" },
+  exploring: { id: "exploring", label: "Engineering practices", title: "Engineering practices and current projects" },
   contact: {
     id: "contact",
     label: "Contact",
-    title: "Let’s talk about your frontend team.",
-    lead: "I’m open to hands-on Senior or Staff Frontend Engineer opportunities, frontend platform engineering and technical leadership roles.",
+    title: "Let’s talk about what your team is building.",
+    lead: "If you’re launching a frontend product, modernizing an established platform or growing your engineering team, I’d be interested in discussing how I can help.",
+    opportunities: "I’m open to hands-on Senior, Lead, Staff-level and frontend platform engineering opportunities across Europe.",
   },
 } as const;
 
@@ -25,13 +31,13 @@ export const email = "zhavoronkin.i@gmail.com";
 export const linkedIn = "https://www.linkedin.com/in/izhavoronkin/";
 const recommendationSource = "https://ro.linkedin.com/in/izhavoronkin";
 export const availability =
-  "Based in Bucharest and available for remote work across Europe. Open to B2B contracts and permanent roles.";
+  "Bucharest · Remote across Europe · Permanent or B2B";
 
 export const intro = {
   role: "Lead Frontend Engineer",
-  headline: "I lead frontend engineering from architecture to production.",
+  headline: "I help teams launch, grow and modernize frontend products.",
   summary:
-    "I build scalable frontend platforms, bring product, design and engineering teams together, and help developers grow.",
+    "I combine hands-on frontend engineering with technical leadership to build platforms teams can extend, keep feature delivery moving through modernization, and develop the engineers behind them.",
   emailLabel: "Get in touch",
   workLabel: "Explore my work",
 };
@@ -61,7 +67,7 @@ export const projects = {
     role: "Lead frontend developer",
     website: { label: "Visit the live hotel site", href: "https://www.atheelkafd.com/" },
     summary:
-      "Led frontend delivery through the launch of Atheel KAFD in English and Arabic, including direct booking.",
+      "I led frontend delivery through the Atheel KAFD launch in English and Arabic, integrated direct booking end to end and implemented independent brand build pipelines on a shared Next.js codebase.",
     architecture: {
       title: "Multi-brand frontend architecture",
       subtitle: "Build-time brand selection",
@@ -103,7 +109,7 @@ export const projects = {
         },
       ],
       caption:
-        "Each brand ships a separate build, selecting its own overrides and falling back to the shared base.",
+        "The architecture supports a separate build for each brand, selecting its own overrides and falling back to the shared base.",
     },
     delivery: {
       label: "Delivered scope",
@@ -148,7 +154,7 @@ export const projects = {
     context: "2025–2026 · Delivered through Include Agency",
     role: "Lead frontend developer",
     summary:
-      "Led frontend support for 15+ Kerzner sites across Sitecore JSS and Contentstack.",
+      "I led frontend support across a portfolio of hospitality websites, working with product and marketing teams to improve customer-facing experiences, including keyboard navigation, forms and booking accessibility.",
     metrics: [
       { value: 15, suffix: "+", label: "Sites supported" },
       { value: 92, label: "Shared Sitecore rendering components" },
@@ -185,7 +191,7 @@ export const projects = {
       href: "https://optimizely.includeagency.com",
     },
     summary:
-      "Led frontend development of a multi-brand, multilingual Optimizely SaaS starter.",
+      "I built a reusable multi-brand and multilingual frontend foundation with typed CMS contracts, a documented component library and automated quality checks.",
     metrics: [
       { value: 30, suffix: "+", label: "CMS components in Storybook" },
       { value: 120, suffix: "+", label: "Vitest test files with CI coverage" },
@@ -219,7 +225,7 @@ export const roles = [
     title: "Lead Frontend Engineer (Headless CMS)",
     company: "Include Agency · Bucharest, Romania (remote)",
     summary:
-      "Led frontend architecture and delivery for enterprise hospitality platforms, including Adeera and Kerzner.",
+      "Led frontend delivery through the Atheel KAFD launch, supported enterprise hospitality websites and established shared practices for AI-assisted engineering.",
     details: [
       "Led frontend delivery, including architecture, estimates, review standards and hiring interviews",
       "Wrote the architecture section and frontend estimates for RFP/RFI responses",
@@ -233,7 +239,7 @@ export const roles = [
     company: "Provectus · Odesa, Ukraine",
     highlight: "Grew the frontend team from 3 to 12 engineers across three feature teams.",
     summary:
-      "Promoted from Senior JavaScript Developer in April 2018. Led six years of frontend work on a B2B financial SaaS platform, growing the team from 3 to 12 engineers and modernizing the platform incrementally.",
+      "Promoted from Senior JavaScript Developer to Technical Team Lead in April 2018. Led six years of frontend modernization, product delivery and team development on a B2B financial SaaS platform.",
     details: [
       "Moved the legacy frontend to Vue 2 and then Vue 3, one module at a time",
       "Generated API types from OpenAPI so breaking contract changes failed the build",
@@ -244,14 +250,14 @@ export const roles = [
     title: "Technical Team Lead",
     company: "Lohika · Odesa, Ukraine",
     summary:
-      "Led the frontend team on a global redesign, in React, of an enterprise digital-advertising platform.",
+      "Led frontend delivery of the React redesign of an enterprise digital-advertising platform covering campaign dashboards, forecasting, user management and campaign setup.",
   },
   {
     period: "Jul 2011 – Jun 2016",
     title: "Software Engineer, then Senior Software Developer",
     company: "Luxoft · Odesa, Ukraine",
     summary:
-      "Web technology inside cars: HTML5 interfaces for prototype in-car head units for Ferrari, Ford and Delphi, then the frontend architecture of Rinspeed’s concept car, shown at CES 2016.",
+      "Built automotive web interfaces, implemented the complete UI for Ford’s MyFord Touch Guide 2.0 and worked on the frontend architecture of Rinspeed’s CES 2016 concept car.",
     details: [
       "Sole frontend developer on Ford’s MyFord Touch Guide 2.0",
       "Tile-based interface prototype for Volkswagen’s next-generation head unit",
@@ -261,7 +267,7 @@ export const roles = [
     period: "Jun 2010 – Jul 2011",
     title: "JavaScript Developer",
     company: "Envisionext · Odesa, Ukraine",
-    summary: "Feature development and maintenance for a high-traffic web product.",
+    summary: "Developed features and maintained a high-traffic web product.",
   },
 ];
 
@@ -317,7 +323,37 @@ export const capabilities = [
 ];
 
 export const approach = [
-  { title: "Architecture", description: "I build maintainable frontend platforms and component systems that support complex products, multiple brands and languages." },
-  { title: "Cross-functional delivery", description: "I work with product, design and engineering teams to turn requirements into practical technical decisions and deliver through production." },
-  { title: "Engineering leadership", description: "I help developers grow through mentoring, shared engineering standards and hands-on collaboration." },
+  {
+    title: "Build platforms that support growth",
+    description: "I build reusable frontend foundations that accommodate different brands, markets and customer experiences, with architecture that supports independent delivery.",
+    proof: "Atheel KAFD launched in English and Arabic, with direct booking and a shared multi-brand Next.js architecture.",
+    link: { label: "Explore the Atheel case study", href: "/work/adeera" },
+  },
+  {
+    title: "Modernize while continuing to deliver",
+    description: "I break complex migrations into manageable stages, establish clear technical boundaries and work with product managers to balance modernization with ongoing feature delivery.",
+    proof: "At Provectus, four modules and an embedded online store were migrated and stabilized while product delivery continued.",
+    link: { label: "Explore the Provectus case study", href: "/work/provectus" },
+  },
+  {
+    title: "Grow engineering capability",
+    description: "I develop engineers through mentoring, clear ownership and shared engineering standards. I establish delivery practices that make software changes easier to review and verify.",
+    proof: "Grew the Provectus team from 3 to 12 engineers and introduced shared AI-agent rules and pull-request verification practices at Include Agency.",
+    link: { label: "Explore my leadership experience", href: "/work/provectus" },
+  },
 ];
+
+export const engineeringPractice = {
+  title: "Accountable AI-assisted engineering",
+  paragraphs: [
+    "At Include Agency, I established shared coding-agent rules and reusable skills, introduced automated pull-request checks and standardized developer verification and peer review.",
+    "I use coding agents for well-defined implementation tasks, verify changes in the browser and through automated checks, and retain responsibility for architecture, UX decisions, code quality and releases.",
+    "These practices helped catch code-level issues before QA, allowing QA to focus on user journeys.",
+  ],
+  evidence: [
+    "Shared Claude Code and Codex rules adopted across agency projects",
+    "Automated checks in GitHub Actions and Azure DevOps",
+    "Developer browser verification with Playwright",
+    "Pull-request templates with verification steps and assigned reviewers",
+  ],
+};
