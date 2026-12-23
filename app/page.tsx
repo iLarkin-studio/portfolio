@@ -1,16 +1,19 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import {
   availability,
   background,
   approach,
   email,
+  engineeringPractice,
+  identity,
   recommendations,
   intro,
   linkedIn,
   roles,
   sections,
 } from "./profile";
-import { Testimonial } from "./profile-components";
+import { Details, Testimonial } from "./profile-components";
 import SelectedWork from "./selected-work";
 import SiteHeader from "./site-header";
 import HeroExperience from "./hero-experience";
@@ -53,7 +56,7 @@ export default function Portfolio() {
         <section id="top" className="hero" aria-labelledby="intro-title" tabIndex={-1}>
           <HeroExperience>
             <div className="hero-title">
-              <p className="intro-line"><strong>Hi, I’m Igor.</strong> {intro.role} based in Bucharest.</p>
+              <p className="intro-line"><strong>{identity.name}</strong> · {intro.role}</p>
               <h1 id="intro-title">{intro.headline}</h1>
             </div>
             <div className="hero-context">
@@ -67,12 +70,14 @@ export default function Portfolio() {
           </HeroExperience>
         </section>
 
-        <Section id={sections.approach.id} title={sections.approach.title}>
+        <Section id={sections.approach.id} title={sections.approach.title} lead={sections.approach.lead}>
           <div className="approach-grid">
-            {approach.map(({ title, description }) => (
+            {approach.map(({ title, description, proof, link }) => (
               <div className="approach-item" key={title}>
                 <h3>{title}</h3>
                 <p>{description}</p>
+                <p><strong>In practice</strong><br />{proof}</p>
+                <Link className="case-link" href={link.href}>{link.label} <span aria-hidden="true">→</span></Link>
               </div>
             ))}
           </div>
@@ -125,8 +130,9 @@ export default function Portfolio() {
         <Section id={sections.exploring.id} title={sections.exploring.title}>
           <div className="exploration-grid">
             <div className="approach-item">
-              <h3>AI-assisted engineering</h3>
-              <p>I use coding agents in small, verifiable tasks and review the results against architectural, design and delivery decisions. I’m exploring how to make those workflows easier to inspect and repeat.</p>
+              <h3>{engineeringPractice.title}</h3>
+              {engineeringPractice.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+              <Details items={engineeringPractice.evidence} />
             </div>
             <article className="radar-showcase">
               <div className="approach-item">
@@ -150,6 +156,7 @@ export default function Portfolio() {
             <div className="section-heading">
               <h2 id="contact-title">{sections.contact.title}</h2>
               <p>{sections.contact.lead}</p>
+              <p>{sections.contact.opportunities}</p>
               <p>{availability}</p>
             </div>
             <div className="contact-links">

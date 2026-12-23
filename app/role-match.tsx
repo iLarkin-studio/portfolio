@@ -52,8 +52,8 @@ export default function RoleMatch() {
 
   return (
     <div className="role-match-entry">
-      <div><h3>Hiring for a frontend role?</h3><p>Compare your vacancy with my documented experience.</p></div>
-      <button ref={trigger} className="button button-outline" type="button" onClick={() => { reset(); dialog.current?.showModal(); input.current?.focus(); }}>Explore my fit for your role</button>
+      <div><h3>Hiring for a frontend role?</h3><p>Compare your job description with my documented project experience and explore relevant evidence and discussion points.</p></div>
+      <button ref={trigger} className="button button-outline" type="button" onClick={() => { reset(); dialog.current?.showModal(); input.current?.focus(); }}>Compare experience</button>
       <dialog ref={dialog} className="role-match-dialog" aria-labelledby="match-title" onCancel={reset} onClose={() => { if (dialog.current?.open) return; reset(); if (contactRequested.current) { contactRequested.current = false; document.getElementById("contact")?.focus(); } else trigger.current?.focus(); }}>
         <header className="match-heading">
           <div><h2 id="match-title">Explore my fit for your role</h2><p>Find relevant public evidence and questions to discuss.</p></div>

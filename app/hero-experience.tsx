@@ -4,9 +4,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import HeroWave from "./hero-wave";
 
 const focusItems = [
-  { label: "Architecture", title: "Multi-brand platforms", description: "One shared Next.js architecture for distinct hotel brands." },
-  { label: "Delivery", title: "From design to release", description: "Cross-functional collaboration through production launch." },
-  { label: "Leadership", title: "Growing engineering teams", description: "Grew the frontend team from 3 to 12 engineers across three feature teams." },
+  { label: "Product growth", title: "From architecture to launch", description: "Led the bilingual Atheel KAFD launch, integrated direct booking and enabled independent brand builds." },
+  { label: "Modernization", title: "Evolving established products", description: "Led the phased migration of four modules and an embedded store while feature delivery continued." },
+  { label: "Leadership", title: "Developing engineering teams", description: "Grew a frontend team from 3 to 12 engineers across three feature teams." },
 ];
 
 export default function HeroExperience({ children }: { children: ReactNode }) {

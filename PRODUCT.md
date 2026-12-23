@@ -8,19 +8,19 @@ web
 
 ## Users
 
-Recruiters, hiring managers and engineering leaders assessing Igor Zhavoronkin for hands-on Senior and Staff Frontend Engineer, frontend platform engineering and technical leadership opportunities. Prospective enterprise platform clients are a secondary audience. Recruiters need a quick understanding of fit; technical readers need concrete evidence of decisions, collaboration, personal contributions and delivery outcomes.
+Recruiters, hiring managers and engineering leaders assessing Igor Zhavoronkin for hands-on Senior and Lead Frontend Engineer, frontend platform engineering and Staff-level frontend IC opportunities. Recruiters need a quick understanding of fit; technical readers need concrete evidence of decisions, collaboration, personal contributions and delivery outcomes.
 
 ## Product Purpose
 
-Communicate Igor’s identity and value within ten seconds, then provide progressively detailed evidence of his architecture, delivery and engineering leadership. Help an interested hiring team find the relevant project, assess his experience against a role and initiate a conversation.
+Communicate Igor’s identity and value within ten seconds, then provide progressively detailed evidence of product launches, incremental modernization with continuous feature delivery, and engineering team development. Help an interested hiring team find the relevant project, assess his experience against a role and initiate a conversation.
 
 ## Positioning
 
 Held title: Lead Frontend Engineer. Staff Frontend Engineer is a target opportunity.
 
-Approved headline: “I lead frontend engineering from architecture to production.”
+Approved V5.1 headline: “I help teams launch, grow and modernize frontend products.”
 
-Approved supporting statement: “I build scalable frontend platforms, bring product, design and engineering teams together, and help developers grow.”
+Approved supporting statement: “I combine hands-on frontend engineering with technical leadership to build platforms teams can extend, keep feature delivery moving through modernization, and develop the engineers behind them.”
 
 ## Operating Context
 
@@ -28,8 +28,8 @@ Igor is based in Bucharest, available for remote work across Europe, and open to
 
 ## Capabilities and Constraints
 
-- A concise homepage introduces Igor and his approach, selected work, career journey, recommendations, current exploration and contact. Main navigation is Approach, Work, Recommendations and Contact.
-- Four dedicated cases provide progressively detailed reading: Adeera and Provectus as flagships, Optimizely accelerator and Kerzner as supporting cases. Each covers context, role, challenge, decisions, contributions, evidence and lessons.
+- A concise homepage introduces Igor and his areas of hiring value, selected work, career journey, recommendations, engineering practices and current projects, and contact. Main navigation is Approach, Work, Recommendations and Contact.
+- Four dedicated cases provide progressively detailed reading: Adeera and Provectus as flagships, Kerzner and the Optimizely accelerator as supporting cases. Each covers context, role, challenge, decisions, contributions, evidence and lessons.
 - An accessible recruiter role-match dialog compares pasted or supported uploaded job descriptions against verified public experience, offers transparent evidence and gaps, and links to relevant cases. Begin with transient local deterministic processing; external AI processing requires separately agreed data flow.
 - Privacy and cookie preferences reflect actual storage and processing. Public discovery includes crawlable content, metadata, canonical URLs, sitemap, robots, AI crawler controls, llms.txt and consistent JSON-LD.
 - Use Next.js App Router, React, TypeScript, shared CSS and typed public content. Keep confidential evidence and recruiter inputs out of public content and tracking.
@@ -37,13 +37,14 @@ Igor is based in Bucharest, available for remote work across Europe, and open to
 
 ## Brand Commitments
 
-Clean, light, familiar Inter or equivalent system sans typography, charcoal on white, light-grey project surfaces and authentic evidence. Give the stable headline and calls to action clear hierarchy. The full-width subtle native WebGL wave and five-second Architecture / Delivery / Leadership slider include manual selection, pause/resume, reduced-motion and static fallback. Review dark-theme treatment in Round 1. Update DESIGN.md and its sidecar when the rendered visual system is accepted.
+Clean, light, familiar Inter or equivalent system sans typography, charcoal on white, light-grey project surfaces and authentic evidence. Give the stable headline and calls to action clear hierarchy. The full-width subtle native WebGL wave and five-second Product growth / Modernization / Leadership slider include manual selection, pause/resume, reduced-motion and static fallback. Review dark-theme treatment in Round 1. Update DESIGN.md and its sidecar when the rendered visual system is accepted.
 
 ## Evidence on Hand
 
 - Adeera: shared Next.js architecture, Atheel production launch, 28 CMS blocks and approximately 70 shared components, English and Arabic exhibits, direct booking.
-- Provectus: six years of frontend leadership, team growth from 3 to 12 across three feature teams, incremental Vue modernization; sanitized original diagrams are planned.
-- Accelerator: Include Agency product, primary-engineer contribution, Storybook and CI evidence. Kerzner: multi-site support, shared rendering components, accessibility work and attributed agency exhibit.
+- Provectus: six years of frontend leadership, team growth from 3 to 12 across three feature teams, and completed and stabilized migration of four modules and an embedded store while feature delivery continued.
+- Kerzner: multi-site support, shared rendering components, accessibility work toward WCAG 2.2 AA and attributed agency exhibit. Accelerator: Include Agency product in development as of December 2026, primary-engineer contribution, Storybook and CI evidence.
+- Engineering practices: shared AI-agent rules, scoped tasks, browser verification, automated checks and assigned reviewers; code-level issues caught before QA so QA could focus on user journeys.
 - Four selected recommendations (Rune Alblas, Yevhenii Slavin, Oliver Stutz and Kamil Kleszczewski) require source excerpt and republication checks. Job Radar is a current independent project, with any public showcase using synthetic data and accurate maturity claims.
 
 ## Product Principles
