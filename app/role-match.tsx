@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { assessRole, MAX_TEXT } from "./role-match-model";
+import { MAX_TEXT } from "./role-match-limits";
+import type { assessRole } from "./role-match-model";
 import "./role-match.css";
 
 export default function RoleMatch() {
@@ -13,7 +14,7 @@ export default function RoleMatch() {
   const contactRequested = useRef(false);
   const [text, setText] = useState("");
   const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<"reading" | "comparing" | null>(null);
   const [result, setResult] = useState<ReturnType<typeof assessRole> | null>(null);
 
   function reset() {
@@ -21,7 +22,7 @@ export default function RoleMatch() {
     request.current = null;
     setText("");
     setError("");
-    setBusy(false);
+    setBusy(null);
     setResult(null);
   }
 
@@ -38,7 +39,7 @@ export default function RoleMatch() {
     request.current?.abort();
     const controller = new AbortController();
     request.current = controller;
-    setBusy(true);
+    setBusy("reading");
     setError("");
     setResult(null);
     try {
@@ -47,7 +48,29 @@ export default function RoleMatch() {
       if (request.current === controller && !controller.signal.aborted) setText(description);
     } catch (failure) {
       if (request.current === controller && !controller.signal.aborted) setError(failure instanceof Error && /^(Choose|The Word|The description|No readable)/.test(failure.message) ? failure.message : "Unable to read this document. Try a different file or paste the description.");
-    } finally { if (request.current === controller && !controller.signal.aborted) setBusy(false); }
+    } finally { if (request.current === controller && !controller.signal.aborted) setBusy(null); }
+  }
+
+  async function compare() {
+    if (busy) return;
+    if (!text.trim()) {
+      setError("Add a job description before comparing.");
+      input.current?.focus();
+      return;
+    }
+
+    const controller = new AbortController();
+    request.current = controller;
+    setError("");
+    setBusy("comparing");
+    try {
+      const { assessRole } = await import("./role-match-model");
+      if (!controller.signal.aborted) setResult(assessRole(text));
+    } catch {
+      if (!controller.signal.aborted) setError("Unable to load project evidence. Try comparing again.");
+    } finally {
+      if (!controller.signal.aborted) setBusy(null);
+    }
   }
 
   return (
@@ -59,15 +82,15 @@ export default function RoleMatch() {
           <div><h2 id="match-title">Explore my fit for your role</h2><p>Find relevant public evidence and questions to discuss.</p></div>
           <button type="button" className="match-close" aria-label="Close role match" onClick={() => { reset(); dialog.current?.close(); }}>×</button>
         </header>
-        <form hidden={Boolean(result)} onSubmit={event => { event.preventDefault(); if (!text.trim()) { setError("Add a job description before comparing."); input.current?.focus(); return; } setError(""); setResult(assessRole(text)); }}>
+        <form hidden={Boolean(result)} onSubmit={event => { event.preventDefault(); void compare(); }}>
           <label htmlFor="match-description">Job description</label>
-          <textarea ref={input} id="match-description" value={text} maxLength={MAX_TEXT} placeholder="Paste the requirements and preferred qualifications…" onChange={event => { request.current?.abort(); request.current = null; setBusy(false); setText(event.target.value); setResult(null); setError(""); }} aria-describedby="match-limits match-privacy" rows={6} />
+          <textarea ref={input} id="match-description" value={text} maxLength={MAX_TEXT} placeholder="Paste the requirements and preferred qualifications…" onChange={event => { request.current?.abort(); request.current = null; setBusy(null); setText(event.target.value); setResult(null); setError(""); }} aria-describedby="match-limits match-privacy" rows={6} />
           <div className="match-input-meta"><span id="match-limits">Up to 20,000 characters · TXT, PDF, DOCX (5 MB)</span><span>{text.length.toLocaleString("en-US")}/20,000</span></div>
-          <label className="match-file">Attach a document<input aria-label="Attach a document" type="file" accept=".txt,.pdf,.docx" disabled={busy} onChange={event => { void attach(event.target.files?.[0]); event.target.value = ""; }} /></label>
+          <label className="match-file">Attach a document<input aria-label="Attach a document" type="file" accept=".txt,.pdf,.docx" disabled={Boolean(busy)} onChange={event => { void attach(event.target.files?.[0]); event.target.value = ""; }} /></label>
           <p id="match-privacy" className="match-small">Text-based PDFs only. Text and files are processed in this browser and cleared when you close. <a href="/privacy">Privacy details</a></p>
-          {busy && <p role="status">Reading document…</p>}
+          {busy && <p role="status">{busy === "reading" ? "Reading document…" : "Comparing experience…"}</p>}
           {error && <p role="alert" className="match-error">{error}</p>}
-          <div className="match-actions"><button className="button button-primary" disabled={busy} type="submit">Compare experience</button><button className="button button-text" type="button" onClick={() => { reset(); input.current?.focus(); }}>Clear</button></div>
+          <div className="match-actions"><button className="button button-primary" disabled={Boolean(busy)} type="submit">Compare experience</button><button className="button button-text" type="button" onClick={() => { reset(); input.current?.focus(); }}>Clear</button></div>
         </form>
         {result && <section className="match-results" aria-labelledby="match-result-title">
           <h3 ref={resultHeading} tabIndex={-1} id="match-result-title">Evidence comparison</h3>

@@ -18,26 +18,29 @@ export function Testimonial({
   name,
   attribution,
   text,
+  date,
   sourceUrl,
   className,
 }: {
   name: string;
   attribution: string;
-  text: string;
+  text: string | string[];
+  date?: string;
   sourceUrl?: string;
   className: string;
 }) {
   return (
-    <figure className={`testimonial ${className}`}>
+    <figure className={`testimonial ${className ?? ""}`}>
       <blockquote cite={sourceUrl}>
-        <p>{text}</p>
+        {(Array.isArray(text) ? text : [text]).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
       </blockquote>
       <figcaption className="attribution">
         <strong>{name}</strong>
         <span>{attribution}</span>
+        {date && <span>{date}</span>}
         {sourceUrl && (
-          <a className="accent-link" href={sourceUrl} aria-label={`View Igor’s LinkedIn profile — source for ${name}’s recommendation`}>
-            View Igor’s LinkedIn profile
+          <a className="accent-link" href={sourceUrl} aria-label={`View on LinkedIn — ${name}’s recommendation`}>
+            View on LinkedIn
           </a>
         )}
       </figcaption>

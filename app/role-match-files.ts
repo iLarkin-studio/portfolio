@@ -1,4 +1,4 @@
-import { MAX_FILE, MAX_TEXT } from "./role-match-model";
+import { MAX_FILE, MAX_TEXT } from "./role-match-limits";
 
 export async function readDescription(file: File, signal: AbortSignal) {
   if (file.size > MAX_FILE) throw new Error("Choose a file up to 5 MB.");

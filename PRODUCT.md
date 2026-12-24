@@ -29,7 +29,8 @@ Igor is based in Bucharest, available for remote work across Europe, and open to
 ## Capabilities and Constraints
 
 - A concise homepage introduces Igor and his areas of hiring value, selected work, career journey, recommendations, engineering practices and current projects, and contact. Main navigation is Approach, Work, Recommendations and Contact.
-- Four dedicated cases provide progressively detailed reading: Adeera and Provectus as flagships, Kerzner and the Optimizely accelerator as supporting cases. Each covers context, role, challenge, decisions, contributions, evidence and lessons.
+- Four selected cases retain their homepage prominence, with Adeera and Provectus as flagships and Kerzner and the Optimizely accelerator as supporting cases. A complete project catalogue links ten case studies, including the remaining LinkedIn projects and earlier product engineering. Each describes context, personal contributions and evidence. The career timeline includes expandable role details and links to relevant work.
+- Six visible received recommendations are presented as a manual, accessible homepage carousel with a dedicated reading page. Source excerpts and republication clearance remain release checks.
 - An accessible recruiter role-match dialog compares pasted or supported uploaded job descriptions against verified public experience, offers transparent evidence and gaps, and links to relevant cases. Begin with transient local deterministic processing; external AI processing requires separately agreed data flow.
 - Privacy and cookie preferences reflect actual storage and processing. Public discovery includes crawlable content, metadata, canonical URLs, sitemap, robots, AI crawler controls, llms.txt and consistent JSON-LD.
 - Use Next.js App Router, React, TypeScript, shared CSS and typed public content. Keep confidential evidence and recruiter inputs out of public content and tracking.
@@ -45,7 +46,8 @@ Clean, light, familiar Inter or equivalent system sans typography, charcoal on w
 - Provectus: six years of frontend leadership, team growth from 3 to 12 across three feature teams, and completed and stabilized migration of four modules and an embedded store while feature delivery continued.
 - Kerzner: multi-site support, shared rendering components, accessibility work toward WCAG 2.2 AA and attributed agency exhibit. Accelerator: Include Agency product in development as of December 2026, primary-engineer contribution, Storybook and CI evidence.
 - Engineering practices: shared AI-agent rules, scoped tasks, browser verification, automated checks and assigned reviewers; code-level issues caught before QA so QA could focus on user journeys.
-- Four selected recommendations (Rune Alblas, Yevhenii Slavin, Oliver Stutz and Kamil Kleszczewski) require source excerpt and republication checks. Job Radar is a current independent project, with any public showcase using synthetic data and accurate maturity claims.
+- Additional project evidence covers Aleta/Kerzner search discoverability, the RFP/RFI preparation workflow, Ford's training application, the SitecoreAI accelerator upgrade, Lohika and automotive infotainment. The internal migration harness contribution is described under engineering practices.
+- Six enabled LinkedIn recommendations were reviewed in the signed-in profile. The approved local candidate uses attributed source excerpts and preserves publication clearance as a release check. Job Radar is a current independent project, with any public showcase using synthetic data and accurate maturity claims.
 
 ## Product Principles
 

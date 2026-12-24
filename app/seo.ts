@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { identity, intro, linkedIn } from "./profile";
 import { getPublicOrigin } from "./site-origin";
-import { workCases } from "./work-cases";
+import { workCases, workGroups } from "./work-cases";
 
 export const origin = getPublicOrigin();
 export const siteTitle = `${identity.name} | ${intro.role}`;
@@ -14,11 +14,13 @@ export function publicUrl(path: string) {
 
 export const publicPages = [
   { path: "/", title: siteTitle, description: intro.summary },
+  { path: "/work", title: `All projects | ${identity.name}`, description: "Project case studies across frontend product launches, platform modernization, engineering practices and earlier product work." },
   ...workCases.map((project) => ({
     path: `/work/${project.slug}`,
     title: `${project.title} | ${identity.name}`,
     description: project.summary,
   })),
+  { path: "/recommendations", title: `Recommendations | ${identity.name}`, description: "Recommendations from colleagues, managers and clients about frontend engineering, leadership and delivery." },
   { path: "/privacy", title: `${privacyTitle} | ${identity.name}`, description: privacyDescription },
 ];
 
@@ -72,7 +74,7 @@ export function pageSchema(path: string) {
   const url = publicUrl(path);
   const project = workCases.find((item) => path === `/work/${item.slug}`);
   const webPage = {
-    "@type": path === "/" ? "ProfilePage" : "WebPage",
+    "@type": path === "/" ? "ProfilePage" : path === "/work" || path === "/recommendations" ? "CollectionPage" : "WebPage",
     "@id": publicUrl(`${path}#webpage`),
     url,
     name: page.title,
@@ -80,12 +82,18 @@ export function pageSchema(path: string) {
     inLanguage: "en",
     isPartOf: { "@id": website["@id"] },
     ...(path === "/" ? { mainEntity: { "@id": person["@id"] } } : {}),
+    ...(path === "/work" ? { mainEntity: { "@id": publicUrl("/work#projects") } } : {}),
     ...(project ? { mainEntity: { "@id": publicUrl(`${path}#article`) }, breadcrumb: { "@id": publicUrl(`${path}#breadcrumbs`) } } : {}),
   };
   return {
     "@context": "https://schema.org",
     "@graph": [
       person, website, webPage,
+      ...(path === "/work" ? [{
+        "@type": "ItemList",
+        "@id": publicUrl("/work#projects"),
+        itemListElement: workGroups.flatMap(group => group.slugs).map((slug, index) => ({ "@type": "ListItem", position: index + 1, name: workCases.find(item => item.slug === slug)!.title, url: publicUrl(`/work/${slug}`) })),
+      }] : []),
       ...(project ? [{
         "@type": "Article",
         "@id": publicUrl(`${path}#article`),
@@ -99,7 +107,7 @@ export function pageSchema(path: string) {
         "@type": "BreadcrumbList",
         "@id": publicUrl(`${path}#breadcrumbs`),
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Selected work", item: publicUrl("/#work") },
+          { "@type": "ListItem", position: 1, name: "All projects", item: publicUrl("/work") },
           { "@type": "ListItem", position: 2, name: project.title, item: url },
         ],
       }] : []),

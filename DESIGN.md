@@ -49,6 +49,10 @@ spacing:
   gutter: "clamp(16px, 5vw, 48px)"
   gutter-mobile: "16px"
 components:
+  catalogue-card: { padding: "24px 0 0", backgroundColor: "transparent" }
+  recommendation-control: { width: "44px", height: "44px", rounded: "{rounded.control}", backgroundColor: "transparent" }
+  career-summary: { padding: "12px 0", height: "44px" }
+  technology-chip: { rounded: "{rounded.control}", padding: "4px 8px", backgroundColor: "{colors.sunken-light}" }
   button-primary: { backgroundColor: "{colors.accent-light}", textColor: "{colors.on-accent-light}", rounded: "{rounded.control}", typography: "{typography.button}", padding: "11px 16px", height: "44px" }
   button-primary-dark: { backgroundColor: "{colors.accent-dark}", textColor: "{colors.on-accent-dark}", rounded: "{rounded.control}", typography: "{typography.button}", padding: "11px 16px", height: "44px" }
   button-outline: { backgroundColor: "transparent", textColor: "{colors.ink-light}", rounded: "{rounded.control}", typography: "{typography.button}", padding: "11px 16px", height: "44px" }
@@ -101,7 +105,10 @@ Use 6px controls and flow nodes, 8px exhibit frames, 12px dialog and synthetic e
 - **Actions** (`app/globals.css`). Filled primary, outlined secondary and underlined text actions share 44px control height. Evidence and contact links are underlined.
 - **Hero** (`app/hero-experience.tsx`, `app/hero-wave.tsx`). Stable headline and actions; three manually selectable evidence states rotate every five seconds. Pause/resume, hover/focus suspension, reduced-motion mode and static fallback are integral. The WebGL canvas caps its resolution and update rate and stops offscreen or document-hidden.
 - **Selected work and case reading** (`app/selected-work.tsx`, `app/selected-work.css`, `app/work/[slug]/page.tsx`). Flagships pair copy with exhibits. Supporting cards are lighter with fine top rules. Use real, approved evidence and original sanitized explanations with accessible text alternatives.
-- **Career, recommendations, exploration and contact** (`app/page.tsx`, `app/profile-components.tsx`). Timeline, short attributed quotes, a clearly labelled synthetic example, and a dark contact band with direct links.
+- **Project catalogue** (`app/work/page.tsx`, `app/selected-work.css`). Group case studies by engineering focus. Use a strong top rule, 24px of space above the copy and a 44px case link. Two columns become one at 760px. Keep the contribution visible before opening a case.
+- **Career disclosures** (`app/page.tsx`, `app/globals.css`). Keep employer, period and role visible. Native details reveal project links and technologies. Give each summary at least 44px of height and let long labels wrap. Technology chips use the sunken surface, 12px monospace type, 4px by 8px padding and the shared 6px corner radius.
+- **Recommendations** (`app/recommendation-carousel.tsx`, `app/recommendations/page.tsx`). Show two attributed excerpts on wide screens and one on narrow screens. Use manual scroll snapping, a polite position announcement and 44px outlined controls that keep focus at either end. Keep source links at least 44px tall and provide a direct route to all recommendations.
+- **Exploration and contact** (`app/page.tsx`). A clearly labelled synthetic example and a dark contact band with direct links.
 - **Role match** (`app/role-match.tsx`, `app/role-match.css`). Native modal with labelled input and attachment controls, clear/recovery actions, result focus, sticky close and a concise evidence count. The brief 300ms result animation is removed with reduced motion.
 - **Privacy** (`app/privacy/page.tsx`, `app/privacy/theme-preference.tsx`, `app/site-footer.tsx`). Accessible reading page and theme-reset action. Footer privacy link is present throughout the site.
 

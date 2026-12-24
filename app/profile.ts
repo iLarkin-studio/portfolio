@@ -29,7 +29,6 @@ export const sections = {
 
 export const email = "zhavoronkin.i@gmail.com";
 export const linkedIn = "https://www.linkedin.com/in/izhavoronkin/";
-const recommendationSource = "https://ro.linkedin.com/in/izhavoronkin";
 export const availability =
   "Bucharest · Remote across Europe · Permanent or B2B";
 
@@ -174,12 +173,6 @@ export const projects = {
       "Added structured data for AI search on the Sitecore sites as part of ongoing support.",
     ],
     stack: ["Next.js", "Sitecore JSS", "Contentstack"],
-    quote: {
-      text: "Igor was a strong engineer on our website programme, working across Next.js and a fairly intricate component/CMS setup across multiple sites. The code was clean, and he picked up on design and UX details others might have missed. Igor was reliable, dedicated, detail-oriented, and a pleasure to have on the team.",
-      name: "Oliver Stutz, PMP®, CSP®-PO",
-      attribution: "Director of Digital Products at Kerzner International",
-      sourceUrl: recommendationSource,
-    },
   },
   accelerator: {
     id: "opti-accelerator",
@@ -219,7 +212,19 @@ export const projects = {
   },
 };
 
-export const roles = [
+type CareerEntry = {
+  id?: string;
+  period: string;
+  title: string;
+  company: string;
+  summary: string;
+  positions?: { title: string; period: string }[];
+  details?: string[];
+  stack?: string[];
+  projectSlugs?: string[];
+};
+
+export const roles: CareerEntry[] = [
   {
     period: "Apr 2024 – Dec 2026",
     title: "Lead Frontend Engineer (Headless CMS)",
@@ -227,23 +232,36 @@ export const roles = [
     summary:
       "Led frontend delivery through the Atheel KAFD launch, supported enterprise hospitality websites and established shared practices for AI-assisted engineering.",
     details: [
-      "Led frontend delivery, including architecture, estimates, review standards and hiring interviews",
-      "Wrote the architecture section and frontend estimates for RFP/RFI responses",
-      "Set the agency’s AI-agent rules for Claude Code and Codex",
+      "Led frontend delivery and architecture through the Atheel KAFD launch, with independent brand builds, Arabic RTL and a direct-booking integration.",
+      "Led frontend support of 15+ Kerzner sites and the accessibility program toward WCAG 2.2 AA, collaborating with product and marketing teams.",
+      "Built the Optimizely SaaS accelerator as its primary frontend engineer and drove the SitecoreAI accelerator upgrade with staged React Server Components migration and CI guards.",
+      "Implemented technical SEO and AI-search foundations for Aleta.io with an external SEO agency, and added structured data to Kerzner’s Sitecore sites.",
+      "Led and mentored a cross-functional delivery team of one frontend and one backend developer, owning requirements, task breakdown, code review and hiring interviews.",
+      "Set up CMS-driven delivery projects, including hosting on Vercel and Netlify, content revalidation, build and deployment triggers, automated checks and dependency-security tooling.",
+      "Established shared coding-agent rules and verification workflows, contributed to the SitecoreAI migration harness, and built the reusable RFP workflow for technical presales.",
     ],
+    stack: ["Next.js", "React", "TypeScript", "GraphQL", "Optimizely CMS", "SitecoreAI", "Contentstack", "DatoCMS", "Tailwind", "GSAP", "Vitest", "Storybook", "GitHub Actions", "Azure DevOps"],
+    projectSlugs: ["adeera", "kerzner", "optimizely-accelerator", "sitecore-accelerator", "search-discoverability", "ai-assisted-rfp"],
   },
   {
     id: "provectus",
     period: "Jul 2017 – Apr 2024",
     title: "Technical Team Lead (Frontend)",
     company: "Provectus · Odesa, Ukraine",
-    highlight: "Grew the frontend team from 3 to 12 engineers across three feature teams.",
-    summary:
-      "Promoted from Senior JavaScript Developer to Technical Team Lead in April 2018. Led six years of frontend modernization, product delivery and team development on a B2B financial SaaS platform.",
-    details: [
-      "Moved the legacy frontend to Vue 2 and then Vue 3, one module at a time",
-      "Generated API types from OpenAPI so breaking contract changes failed the build",
+    positions: [
+      { title: "Technical Team Lead (Frontend)", period: "Apr 2018 – Apr 2024" },
+      { title: "Senior JavaScript Developer", period: "Jul 2017 – Mar 2018" },
     ],
+    summary:
+      "Led six years of frontend modernization, product delivery and team development on a B2B financial SaaS platform following my promotion from Senior JavaScript Developer.",
+    details: [
+      "Led the phased legacy-to-Vue 2 and Vue 3 migration of four modules and an embedded store while feature delivery continued.",
+      "Agreed API contracts with backend engineers and introduced OpenAPI-generated TypeScript types that made breaking contract changes fail the build.",
+      "Coordinated estimates, work breakdown and priorities with up to three product managers across distributed teams, alongside shared release and architecture standards.",
+      "Grew the frontend team from 3 to 12 across three feature teams through hiring, mentoring, clear module ownership, onboarding and individual development plans. Conducted 40+ interviews and hired about 10 engineers.",
+    ],
+    stack: ["Vue 2 and 3", "TypeScript", "Vuex", "Webpack", "Jest", "Jenkins", "GitHub Actions"],
+    projectSlugs: ["provectus"],
   },
   {
     period: "Jul 2016 – Jul 2017",
@@ -251,17 +269,28 @@ export const roles = [
     company: "Lohika · Odesa, Ukraine",
     summary:
       "Led frontend delivery of the React redesign of an enterprise digital-advertising platform covering campaign dashboards, forecasting, user management and campaign setup.",
+    details: ["Owned frontend planning and work breakdown, team syncs, assignment of responsibilities and delivery tracking."],
+    stack: ["React", "JavaScript"],
+    projectSlugs: ["enterprise-advertising-platform"],
   },
   {
     period: "Jul 2011 – Jun 2016",
-    title: "Software Engineer, then Senior Software Developer",
+    title: "Senior Software Developer",
     company: "Luxoft · Odesa, Ukraine",
+    positions: [
+      { title: "Senior Software Developer", period: "Aug 2013 – Jun 2016" },
+      { title: "Software Engineer", period: "Jul 2011 – Aug 2013" },
+    ],
     summary:
       "Built automotive web interfaces, implemented the complete UI for Ford’s MyFord Touch Guide 2.0 and worked on the frontend architecture of Rinspeed’s CES 2016 concept car.",
     details: [
-      "Sole frontend developer on Ford’s MyFord Touch Guide 2.0",
-      "Tile-based interface prototype for Volkswagen’s next-generation head unit",
+      "Built prototype HTML5 in-car head-unit interfaces for Ferrari, Ford and Delphi on WebKit and QNX CAR 2, using live WebSocket vehicle data, touch and rotary controls, media and navigation.",
+      "Implemented the entire UI as sole frontend developer on Ford’s MyFord Touch Guide 2.0.",
+      "Designed the frontend architecture of Rinspeed’s R&D infotainment concept car shown at CES 2016 and the Geneva Motor Show; built a Volkswagen tile-based prototype and a custom browser API bridge.",
+      "Mentored developers, ran technical interviews and participated in customer workshops as senior developer.",
     ],
+    stack: ["HTML5", "JavaScript", "WebKit", "QNX CAR 2", "WebSocket"],
+    projectSlugs: ["myford-touch-guide", "automotive-infotainment"],
   },
   {
     period: "Jun 2010 – Jul 2011",
@@ -275,15 +304,6 @@ export const background = {
   education: "Odesa I. I. Mechnikov National University · Specialist in International Relations and Affairs",
   languages: "English (full professional), Ukrainian and Russian (native), Arabic (elementary)",
 };
-
-export const featuredRecommendation = {
-  name: "Yevhenii Slavin",
-  attribution: "Frontend teammate at Provectus",
-  text: "Igor managed a front-end team of up to 12 developers and did a great job keeping everyone organized and aligned. He made sure each of us understood our responsibilities, priorities, and goals, which helped the team work effectively together.",
-  sourceUrl: recommendationSource,
-};
-
-export const recommendations = [featuredRecommendation, projects.kerzner.quote];
 
 export const capabilities = [
   {
@@ -356,4 +376,9 @@ export const engineeringPractice = {
     "Developer browser verification with Playwright",
     "Pull-request templates with verification steps and assigned reviewers",
   ],
+  harness: {
+    title: "Reviewed specifications for AI-assisted migration",
+    description: "I contributed a versioned frontend implementation contract to Include Agency’s internal SitecoreAI migration harness. Revision-bound plan approval, documented acceptance cases and frontend guidance gave coding agents a reviewed specification to implement against, with contract and Playwright regression tests.",
+    proof: "I also ran the frontend work on an RFP migration proof of concept from Sitecore 9 JSS to SitecoreAI, adapting content and frontend data fetching to GraphQL. The proof of concept helped validate the migration approach and estimate.",
+  },
 };
