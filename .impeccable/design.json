@@ -390,6 +390,22 @@
   },
   "components": [
     {
+      "name": "Recommendation navigation",
+      "kind": "custom",
+      "refersTo": "recommendation-control",
+      "description": "Manual paging with an announced range. Keep focus on unavailable controls and guard activation.",
+      "html": "<div class=\"ds-pager\"><button aria-label=\"Previous recommendations\" aria-disabled=\"true\">‹</button><span aria-live=\"polite\">1–2 of 6</span><button aria-label=\"Next recommendations\">›</button></div>",
+      "css": ".ds-pager{display:flex;align-items:center;gap:12px;color:var(--ink,#16181d);font:400 14px/1.5 'Hanken Grotesk Variable',sans-serif;font-variant-numeric:tabular-nums}.ds-pager button{width:44px;height:44px;background:transparent;color:inherit;border:1.5px solid currentColor;border-radius:6px;cursor:pointer;font-size:24px}.ds-pager button[aria-disabled=true]{opacity:.48;cursor:default}.ds-pager button:enabled:not([aria-disabled=true]):is(:hover,:active){background:var(--sunken,#eeeeed)}.ds-pager button:focus-visible{outline:2px solid currentColor;outline-offset:4px}"
+    },
+    {
+      "name": "Career disclosure",
+      "kind": "custom",
+      "refersTo": "career-summary",
+      "description": "Expandable role details with compact technology chips and a project link.",
+      "html": "<details class=\"ds-career\" open><summary>Projects and technologies</summary><a href=\"/work/sitecore-accelerator\">SitecoreAI starter upgrade</a><div><span>Next.js</span> <span>TypeScript</span></div></details>",
+      "css": ".ds-career{border-top:1px solid var(--line,#dededb);font:400 16px/1.65 'Hanken Grotesk Variable',sans-serif;color:var(--ink,#16181d)}.ds-career summary{box-sizing:border-box;cursor:pointer;min-height:44px;padding:12px 0;font-weight:600}.ds-career a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600}.ds-career :is(summary,a):is(:hover,:active){color:var(--muted,#5d6068)}.ds-career :is(summary,a):focus-visible{outline:2px solid currentColor;outline-offset:4px}.ds-career span{display:inline-block;background:var(--sunken,#eeeeed);border-radius:6px;padding:4px 8px;font:400 12px/1.5 'JetBrains Mono Variable',monospace}"
+    },
+    {
       "name": "Primary action",
       "kind": "button",
       "refersTo": "button-primary",

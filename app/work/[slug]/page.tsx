@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import SiteHeader from "../../site-header";
 import { workCases } from "../../work-cases";
+import { recommendations } from "../../recommendations";
 import { projects } from "../../profile";
 import { pageMetadata } from "../../seo";
 import StructuredData from "../../structured-data";
@@ -112,6 +113,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const project = workCases.find((item) => item.slug === slug);
   if (!project) notFound();
+  const projectRecommendations = recommendations.filter(recommendation => recommendation.projectSlugs.includes(slug));
 
   return (
     <>
@@ -119,7 +121,10 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
       <StructuredData path={`/work/${slug}`} />
       <SiteHeader casePage />
       <main id="main-content" className="container case-page" tabIndex={-1}>
-        <Link className="case-link" href="/#work">← Back to selected work</Link>
+        <nav className="case-return-links" aria-label="Work navigation">
+          <Link className="case-link" href="/work">← All projects</Link>
+          <Link className="case-link" href="/#work">Back to selected work</Link>
+        </nav>
         <article>
           <header className="case-page-heading">
             <h1>{project.title}</h1>
@@ -136,20 +141,38 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
           )}
           {project.website && <p className="case-reading"><a className="case-link" href={project.website.href}>{project.website.label}</a></p>}
           <div className="case-reading">
-            {project.sections.map(({ title, text, detail, exhibit }) => (
-              <section key={title}>
+            {project.sections.map(({ id, title, text, detail, exhibit, flow }) => (
+              <section key={title} id={id}>
                 <h2>{title}</h2>
                 <p>{text}</p>
                 {detail && <p>{detail}</p>}
                 {exhibit === "architecture" && <Architecture />}
                 {exhibit === "team" && <TeamGrowth />}
                 {exhibit === "migration" && <Migration />}
+                {flow && (
+                  <figure className="case-architecture">
+                    <ol className="case-process" role="list">
+                      {flow.steps.map(step => <li className="case-flow-node" key={step.title}><strong>{step.title}</strong><span>{step.description}</span></li>)}
+                    </ol>
+                    <figcaption>{flow.caption}</figcaption>
+                  </figure>
+                )}
               </section>
             ))}
+            {projectRecommendations.length > 0 && (
+              <section>
+                <h2>Related recommendations</h2>
+                <ul className="career-project-links" role="list">
+                  {projectRecommendations.map(recommendation => (
+                    <li key={recommendation.id}><Link className="case-link" href={`/recommendations#${recommendation.id}`}>Read {recommendation.name}’s recommendation <span aria-hidden="true">→</span></Link></li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </div>
         </article>
         <nav className="case-page-actions" aria-label="Case study navigation">
-          <Link className="case-link" href="/#work">← Back to selected work</Link>
+          <Link className="case-link" href="/work">← All projects</Link>
           <Link className="button button-primary" href="/#contact">Get in touch</Link>
         </nav>
       </main>
